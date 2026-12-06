@@ -2,7 +2,7 @@
 
 - **Status: PASS** (automated gates)
 - **Date:** 2026-12-06
-- **Component:** kariricode/mapper 3.1.0; kariricode/contract ^2.12 (2.12.1 locked), kariricode/exception ^2.0.2 (2.0.2 locked); ext-mbstring; kariricode/property-inspector ^3.0 suggested
+- **Component:** kariricode/mapper 3.1.0; kariricode/contract ^2.12 (2.12.1 locked), kariricode/exception ^2.0.3 (2.0.3 locked); ext-mbstring; kariricode/property-inspector ^3.0 suggested
 - **Standards:** KaririCode Spec V4.3.3 §29 (gates) and §32 (supply chain); ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Authors:** Walmir Silva <walmir.silva@kariricode.org>
 
@@ -63,7 +63,7 @@ down.
 | Toolchain | KaririCode Devkit 1.3.1 with the root configs (ADR-007): PHPUnit 11.5.56, PHPStan 2.3.7 with phpstan-strict-rules 2.1.2 and phpstan-phpunit 2.1.4, Psalm 6.19.1, PHP-CS-Fixer 3.95.27, Infection 0.35.10, tomasvotruba/cognitive-complexity 1.2.0; `kcode complexity`, `kcode secret:scan` and `kcode sbom` from the devkit |
 | Lock | `composer.lock` resolved from Packagist with a clean Composer home; no path repository |
 | `extra.kariricode` (gate G4, errata E-044) | `arfa` 1.3 level 1, `asvs` 5.0 level 2, `spec` 4.3.3, `error-code-range` MAP 3700–3799 |
-| Error codes | `MapperCode`, 13 codes in 3701–3740, prefix MAP; the block is claimed on kariricode/exception's main, not yet in a release (§8) |
+| Error codes | `MapperCode`, 13 codes in 3701–3740, prefix MAP; the installed kariricode/exception 2.0.3, the lowest version allowed, lists the block as claimed, with its codes (§8) |
 
 ## 3. Conformance Rules (§29.2)
 
@@ -182,6 +182,6 @@ Run 3 is this record's. The escaped mutants are equivalent:
 | # | Item | Closes when |
 |---|---|---|
 | 1 | G3: independent review for P0 findings | a second reviewer signs off |
-| 2 | kariricode/exception's main claims MAP 3700–3799; the installed 2.0.2 does not list it, so `CodeBlockRegistryTest` checks that the block is free | a kariricode/exception release ships the row |
+| 2 | Closed 2026-12-06: kariricode/exception 2.0.3 lists MAP 3700–3799 as claimed, with its codes; `composer.json` requires ^2.0.3, the lock holds 2.0.3, and `CodeBlockRegistryTest` requires the claim (the runs cited above used 2.0.2) | closed |
 | 3 | Release v3.1.0 and the Packagist submission | the maintainer tags the release and submits it |
 | 4 | Escaped mutants (§7) | each is killed by a test or stays documented as equivalent |

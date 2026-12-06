@@ -22,7 +22,7 @@ the tarball, for anyone who used it.
 **Breaking** (against the unpublished 3.1 design)
 
 - Requires `kariricode/contract` ^2.12 and `kariricode/exception`
-  ^2.0.2, and the mbstring extension; `kariricode/property-inspector`
+  ^2.0.3, and the mbstring extension; `kariricode/property-inspector`
   ^3.0 is suggested for object mapping, reached through the
   kariricode/contract Inspection ports (ADR-003).
 - `MapperEngine::map(array $data, array $fieldMaps)` takes a field map
