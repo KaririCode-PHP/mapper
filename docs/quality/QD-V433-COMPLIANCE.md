@@ -104,8 +104,8 @@ CONTRIBUTING.md, the ADRs, the SPECs, this record and the sources cite
 Spec V4.3.3.
 
 `CodeBlockRegistryTest` checks that `MapperCode` is a valid code table,
-that the installed CODE-BLOCKS.md leaves 3700–3799 and the prefix MAP to
-this package (and, where it lists the block, that the row matches), and
+that the installed CODE-BLOCKS.md lists 3700–3799 under MAP for this
+package, as claimed or released, with no other row overlapping it, and
 the documented sub-ranges.
 
 ## 4. Error Model (§8)
