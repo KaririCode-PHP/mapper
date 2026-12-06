@@ -1,0 +1,117 @@
+# Changelog
+
+All notable changes to `kariricode/mapper` are documented here. The
+format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [3.1.0] - 2026-12-06
+
+The first tagged release. It keeps the 3.x numbering of the February
+2026 design (revised in September 2026), whose engine specification,
+rule reference and decisions were written as 3.1.0; nothing was tagged
+or published on Packagist before and the repository had no commits, so
+the only earlier code is that design's component tarball. The 17 rules
+keep their aliases and names; the engine, the object mapping, the errors
+and every rule's behaviour were rebuilt. The notes below compare with
+the tarball, for anyone who used it.
+
+### Spec V4.3.3 conformance (2026-12-06)
+
+**Breaking** (against the unpublished 3.1 design)
+
+- Requires `kariricode/contract` ^2.12 and `kariricode/exception`
+  ^2.0.2, and the mbstring extension; `kariricode/property-inspector`
+  ^3.0 is suggested for object mapping, reached through the
+  kariricode/contract Inspection ports (ADR-003).
+- `MapperEngine::map(array $data, array $fieldMaps)` takes a field map
+  keyed by target field (a source path, or `source`, `rules` and
+  `default`, each optional) instead of a list of
+  `['source', 'target', 'rules', 'default']` shapes, and returns a
+  `MappingResult` (`source`, `mapped`, `mappings`) instead of
+  `['data' => …, 'mappings' => …]`; all its constructor arguments are
+  optional (ADR-001, ADR-002).
+- `AttributeMapper::map(object $source, object $target)` maps into a
+  copy of a target instance and returns a `MappedObject` (`object`,
+  `result`); `map($source, Target::class)`, which built the target
+  without its constructor, and `mapTo()`, which wrote into the target
+  passed in, are gone. Its constructor takes the engine, a
+  `PropertyInspector` and a `PropertyChangeApplier` (ADR-003).
+- `MappingRule` is `map()` and `name()`; `getName()` is gone.
+  `MappingContext` has `$sourceField`, `$targetField`, `$sourceData` and
+  `$parameters`, typed parameter readers that refuse a parameter of the
+  wrong type, and `hasSourceField()`/`sourceValue()` by path;
+  `getParameter()`, `$targetType`, `$sourceObject`, `withTargetType()`
+  and `withSourceObject()` are gone, and `MappingContextImpl` is
+  `Core\RuleContext` (ADR-001).
+- `MapperConfiguration::$ignoreUnmapped` is removed: nothing read it.
+- `MappingStartedEvent` carries the target fields and a timestamp,
+  `MappingCompletedEvent` the result and the duration; only the engine
+  sends them, once per call (ADR-006).
+- `ProcessorBridge` became `MappingProcessor`, and
+  `ObjectMappingProcessor` was added (contract `Processor`);
+  `MapperServiceProvider` registers the services in a kariricode/contract
+  container instead of building them with `create*()` methods (ADR-006).
+- `MappingException` and the SPL bases are gone: six coded exceptions on
+  the kariricode/exception families implement the marker
+  `MapperException` (ADR-004).
+- Rules check their parameters: `default_value`, `concat`, `coalesce`,
+  `nested_map`, `map_each` and `prefix` need theirs, and a parameter of
+  the wrong type or value throws `InvalidRuleException` instead of being
+  cast.
+
+**Fixed**
+
+- Object mapping read every property of the source by reflection,
+  private ones included, and copied any of them to a target property of
+  the same name; it now reads public properties and those a declaration
+  opts in, and never an ignored one (an ignored property was still
+  copied by convention) (ADR-003).
+- Object mapping wrote any target property, private and readonly ones
+  included, through reflection, which coerces (`"false"` became true in
+  a bool property, 1.5 became 1 in an int one); it now writes publicly
+  settable properties and declared ones, each value checked against its
+  type, into a copy (ADR-003).
+- `map($source, Target::class)` left the target's typed properties
+  without defaults uninitialized and skipped its constructor; the
+  target is now an instance the caller builds.
+- A source declaration naming a private target property, two
+  declarations for one target property and a pair of classes with
+  nothing in common passed silently; they now throw
+  `InvalidAttributeException`.
+- `cast_int` cut fractions (1.9 became 1) and saturated large numbers
+  at PHP_INT_MAX; `cast_bool` turned every non-zero int into true;
+  `cast_string` lost digits (0.1 + 0.2 became `"0.3"`) and `cast_float`
+  rounded ints past 2^53; each now converts only what it can without
+  loss (ADR-005).
+- `datetime_convert` read relative words (`"tomorrow"`), moved
+  impossible dates (30 February to 2 March), took the current time for
+  fields the format lacks, and ignored `output: "string"` for text; text
+  is now read strictly in the format, in a known time zone (ADR-005).
+- `enum_convert` threw a `TypeError` for a value of the wrong type and
+  left pure enum cases as they were; it now writes pure cases by name,
+  matches cases exactly and returns anything else unchanged.
+- `concat` wrote arrays as `"Array"` (with a warning) and booleans as
+  `"1"`; `flatten_collection` overwrote items with equal keys;
+  `filter_collection` dropped the keys of maps; `camel_to_snake` split
+  acronyms letter by letter (`HTTPServer` became `h_t_t_p_server`);
+  `split` threw `ValueError` on an empty separator.
+- `nested_map` read private properties of nested objects by reflection
+  and, for an object value, looked into the whole source instead; it
+  now walks the value through public properties only.
+- Fields with rules that changed nothing were missing from
+  `mappedFields()`; the list now comes from the mapped data.
+
+**Added**
+
+- Error codes MAP 3700–3799 (`MapperCode`) on the kariricode/exception
+  families (ADR-004).
+- Directional `#[Map]` declarations (outgoing, incoming, both), source
+  paths through public object properties, the `timezone` parameter of
+  `datetime_convert`, and `allowNullOverwrite` that never writes a
+  missing source.
+- The quality gates of Spec V4.3.3 §29.1 through KaririCode Devkit
+  1.3.1, a committed `composer.lock`, CI with pinned actions, the
+  conformance suite, this changelog, SECURITY.md and CONTRIBUTING.md
+  (ADR-007).
