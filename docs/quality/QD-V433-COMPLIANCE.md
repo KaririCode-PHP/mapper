@@ -1,22 +1,27 @@
 # QD-V433-COMPLIANCE: kariricode/mapper 3.1.0
 
-- **Status: PENDING** (automated gates pass locally; CI not yet run)
+- **Status: PASS** (automated gates)
 - **Date:** 2026-12-06
 - **Component:** kariricode/mapper 3.1.0; kariricode/contract ^2.12 (2.12.1 locked), kariricode/exception ^2.0.2 (2.0.2 locked); ext-mbstring; kariricode/property-inspector ^3.0 suggested
 - **Standards:** KaririCode Spec V4.3.3 §29 (gates) and §32 (supply chain); ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Authors:** Walmir Silva <walmir.silva@kariricode.org>
 
-Every automated gate of §29.1 passes locally (§1). The status turns PASS
-when CI confirms the gates and FAIL if a gate fails. PASS covers the
-automated gates (G1, G4, G5, G6); G3 needs a second reviewer (§8). No
-score is assigned (E-006). This is the first quality record of the
+Every automated gate of §29.1 passes, locally (§1) and in CI: run
+[47657469991](https://github.com/KaririCode-PHP/mapper/actions/runs/47657469991)
+passed the gates on PHP 8.4.28 and the suites on PHP 8.5.13 with the
+lowest dependencies (kariricode/contract 2.12.0, kariricode/exception
+2.0.2), at `8cc2c8c`. The status turns FAIL if a gate fails. PASS covers
+the automated gates (G1, G4, G5, G6); G3 needs a second reviewer (§8).
+No score is assigned (E-006). This is the first quality record of the
 package: the 3.1 design it comes from (a component tarball, never
 published) had no lock, no Psalm, mutation, complexity or security gate,
 and no CI.
 
 ## 1. Gates (Spec V4.3.3 §29.1)
 
-Measured locally on 2026-12-06 (§2).
+Measured locally on 2026-12-06 (§2). CI reported the same tests (348,
+4,136 assertions) and the same mutants (843: 838 killed, the same 5
+escaped).
 
 | Gate | Command | Budget | Measured | Result |
 |---|---|---|---|---|
