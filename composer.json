@@ -1,0 +1,102 @@
+{
+    "name": "kariricode/mapper",
+    "description": "Object and array mapping for PHP 8.4: #[Map] declarations on the source or the target, same-name convention for public properties, per-field pipelines of 17 rules (casts, defaults, concatenation, splitting, coalescing, dates, enums, nested values, collections, string formats), copies of the target written through the kariricode/contract Inspection ports with every value checked against its property's type, and processors for kariricode/processor-pipeline.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "kariricode",
+        "mapper",
+        "mapping",
+        "object-mapping",
+        "dto",
+        "attributes",
+        "casting",
+        "transformation"
+    ],
+    "homepage": "https://github.com/KaririCode-PHP/mapper",
+    "authors": [
+        {
+            "name": "Walmir Silva",
+            "email": "walmir.silva@kariricode.org",
+            "homepage": "https://kariricode.org",
+            "role": "Lead Architect"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/KaririCode-PHP/mapper/issues",
+        "source": "https://github.com/KaririCode-PHP/mapper",
+        "security": "https://github.com/KaririCode-PHP/mapper/security/policy"
+    },
+    "require": {
+        "php": "^8.4",
+        "ext-mbstring": "*",
+        "kariricode/contract": "^2.12",
+        "kariricode/exception": "^2.0.2"
+    },
+    "suggest": {
+        "kariricode/property-inspector": "Implements the kariricode/contract PropertyInspector and PropertyChangeApplier that AttributeMapper reads #[Map] declarations and writes copies of the target with (^3.0)"
+    },
+    "autoload": {
+        "psr-4": {
+            "KaririCode\\Mapper\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KaririCode\\Mapper\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "kcode test",
+        "test-unit": "kcode test --testsuite=unit,integration",
+        "test-conformance": "kcode test --testsuite=conformance",
+        "phpstan": "kcode run phpstan analyse --no-progress --memory-limit=1G",
+        "psalm": "kcode run psalm --no-cache --show-info=false",
+        "complexity": "kcode complexity src tools/complexity-baseline.json",
+        "mutation": [
+            "Composer\\Config::disableProcessTimeout",
+            "kcode run infection --threads=max --only-covering-test-cases --no-progress --show-mutations=0"
+        ],
+        "security": [
+            "@composer validate --strict",
+            "@composer audit --locked",
+            "@composer audit --locked --working-dir=.kcode",
+            "kcode secret:scan",
+            "kcode secret:scan --self-test"
+        ],
+        "sbom": "kcode sbom sbom.cdx.json",
+        "cs-check": "kcode cs:fix --check",
+        "cs-fix": "kcode cs:fix",
+        "check": [
+            "@cs-check",
+            "@phpstan",
+            "@psalm",
+            "@complexity",
+            "@test",
+            "@mutation"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "kariricode": {
+            "arfa": {
+                "version": "1.3",
+                "level": 1
+            },
+            "asvs": {
+                "version": "5.0",
+                "level": 2
+            },
+            "spec": "4.3.3",
+            "error-code-range": "MAP 3700–3799"
+        },
+        "branch-alias": {
+            "dev-main": "3.x-dev"
+        }
+    }
+}
