@@ -1,9 +1,12 @@
 # KaririCode Mapper
 
 [![CI](https://github.com/KaririCode-PHP/mapper/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/mapper/actions/workflows/ci.yml)
-![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4)
-![ARFA 1.3 level 1](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)
-![License MIT](https://img.shields.io/badge/license-MIT-green)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformance)
+[![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%202-blue)](SECURITY.md)
+
+Maps objects and arrays through #[Map] declarations and per-field rule pipelines, checking every value against its type.
 
 Object and array mapping for PHP 8.4: a request DTO into an entity, an
 entity into a response, a decoded payload into the fields the next step
@@ -14,9 +17,28 @@ enums, nested values, collections, string formats). Objects map through
 public properties; the result is a type-checked **copy** of the target,
 so readonly classes work and the target you pass in never changes. A
 value a rule cannot convert is returned unchanged, never cast or cut.
-Part of the KaririCode Framework; Spec V4.3.3, ARFA 1.3 level 1.
 
-## 1. Features
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Field maps](#field-maps)
+- [Rules](#rules)
+- [Objects](#objects)
+- [Results and events](#results-and-events)
+- [Integrations](#integrations)
+- [Errors](#errors)
+- [Conformance](#conformance)
+- [Development](#development)
+- [Documentation](#documentation)
+- [Security](#security)
+- [Contributing](#contributing)
+- [Changelog](#changelog)
+- [License](#license)
+
+## Features
 
 - **17 rules** — types (`cast_int`, `cast_float`, `cast_string`,
   `cast_bool`), values (`default_value`, `concat`, `split`, `coalesce`),
@@ -43,16 +65,18 @@ Part of the KaririCode Framework; Spec V4.3.3, ARFA 1.3 level 1.
 - **No dependencies** beyond kariricode/contract and
   kariricode/exception.
 
-## 2. Installation
+## Requirements
+
+PHP 8.4 or later, with the mbstring extension.
+
+## Installation
 
 ```bash
 composer require kariricode/mapper
 composer require kariricode/property-inspector   # only for mapping objects
 ```
 
-PHP 8.4 or later, with the mbstring extension.
-
-## 3. Quick Start
+## Usage
 
 ```php
 <?php
@@ -78,7 +102,7 @@ $fields = $engine->map(
 // ['fullName' => 'Walmir Silva', 'age' => 41, 'newsletter' => true, 'city' => 'Crato', 'role' => 'member']
 ```
 
-## 4. Field Maps
+## Field maps
 
 A field map is keyed by **target field**; each definition names where
 the value comes from and what happens to it:
@@ -106,7 +130,7 @@ the value comes from and what happens to it:
   `$registry = InMemoryRuleRegistry::withDefaults(); $registry->register('cents', new CentsRule());`
   and pass it to the engine.
 
-## 5. Rules
+## Rules
 
 | Alias | What it does | Parameters |
 |---|---|---|
@@ -134,7 +158,7 @@ Values a rule does not handle, and values it cannot convert (`1.9` for
 [SPEC-002](docs/spec/SPEC-002-rule-reference.md) gives each rule's exact
 behaviour.
 
-## 6. Objects
+## Objects
 
 ```php
 use KaririCode\Mapper\Attribute\Map;
@@ -218,7 +242,7 @@ $view = $mapper->map(source: $customer, target: new CustomerView())->object;   /
   gave them. `map()` returns a `MappedObject` with the copy (the target
   itself when nothing was written) and the `MappingResult`.
 
-## 7. Results and Events
+## Results and events
 
 `map()` returns a `MappingResult` with `source`, `mapped` and `mappings`
 (one `FieldMapping` per rule that changed a value, when
@@ -234,24 +258,7 @@ $engine = new MapperEngine(observer: static fn(object $event) => $dispatcher->di
 Results and the completed event hold the data: log fields and counts,
 not values.
 
-## 8. Exceptions
-
-Every exception implements `MapperException` and carries a code from
-MAP 3700–3799:
-
-| Code | Exception | Family | Meaning |
-|---|---|---|---|
-| 3701–3705 | InvalidRuleException | Configuration | an alias registered twice or unknown, a malformed rule definition, a missing or invalid parameter |
-| 3706 | InvalidMappingException | Configuration | a field map not keyed by target, or a definition the engine cannot read |
-| 3720 | ConfigurationException | Configuration | a container binding of the wrong type |
-| 3730 | PropertyMismatchException | Validation | a mapped value that does not fit its property, or a copy the applier refused |
-| 3731–3734 | InvalidAttributeException | Configuration | contradictory `#[Map]` arguments, nothing to map, a closed target property, two declarations for one property |
-| 3740 | UnsupportedInputException | Validation | a processor received input of the wrong kind |
-
-Messages name fields, aliases, parameters, classes, properties and types
-— never values.
-
-## 9. Integrations
+## Integrations
 
 ```php
 use KaririCode\Mapper\Integration\MappingProcessor;
@@ -271,15 +278,36 @@ singletons (bind a `PropertyInspector` and a `PropertyChangeApplier` for
 it). `ObjectMappingProcessor` fills a new copy of its prototype per
 input.
 
-## 10. Security
+## Errors
 
-The mapper moves and converts values; it does not validate them.
-Validate the result, declare on targets only what a source may set, and
-keep `enum_class` to enums your application chose. See
-[SECURITY.md](SECURITY.md) for the threat model and the ASVS 5.0
-mapping.
+Every exception implements `MapperException` and carries a code from
+MAP 3700–3799:
 
-## 11. Development
+| Code | Exception | Family | Meaning |
+|---|---|---|---|
+| 3701–3705 | InvalidRuleException | Configuration | an alias registered twice or unknown, a malformed rule definition, a missing or invalid parameter |
+| 3706 | InvalidMappingException | Configuration | a field map not keyed by target, or a definition the engine cannot read |
+| 3720 | ConfigurationException | Configuration | a container binding of the wrong type |
+| 3730 | PropertyMismatchException | Validation | a mapped value that does not fit its property, or a copy the applier refused |
+| 3731–3734 | InvalidAttributeException | Configuration | contradictory `#[Map]` arguments, nothing to map, a closed target property, two declarations for one property |
+| 3740 | UnsupportedInputException | Validation | a processor received input of the wrong kind |
+
+Messages name fields, aliases, parameters, classes, properties and types
+— never values.
+
+## Conformance
+
+| Standard | Declared in `composer.json` |
+|---|---|
+| KaririCode Specification | V4.3.3 |
+| ARFA | 1.3, level 1 |
+| OWASP ASVS | 5.0, level 2 |
+| Error codes | MAP 3700–3799 |
+
+The quality gates and their latest results:
+[QD-V433-COMPLIANCE](docs/quality/QD-V433-COMPLIANCE.md).
+
+## Development
 
 The quality gates run through KaririCode Devkit (`kcode` 1.3.1), with
 the configs committed at the root; there is no `require-dev`, Docker or
@@ -303,6 +331,36 @@ composer sbom        # CycloneDX 1.5 to sbom.cdx.json
 [CONTRIBUTING.md](CONTRIBUTING.md) lists every gate; design decisions are
 in [docs/adr](docs/adr), the specification in [docs/spec](docs/spec).
 
-## 12. License
+## Documentation
 
-MIT — see [LICENSE](LICENSE).
+- [SPEC-001: KaririCode\Mapper 3.1 — The Engine](docs/spec/SPEC-001-mapping-engine.md)
+- [SPEC-002: KaririCode\Mapper 3.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [Architecture decision records](docs/adr) (7)
+- [QD-V433-COMPLIANCE: kariricode/mapper 3.1.0](docs/quality/QD-V433-COMPLIANCE.md)
+- [KaririCode\Mapper — Documentation](docs/README.md)
+
+## Security
+
+The mapper moves and converts values; it does not validate them.
+Validate the result, declare on targets only what a source may set, and
+keep `enum_class` to enums your application chose. See
+[SECURITY.md](SECURITY.md) for the threat model and the ASVS 5.0
+mapping.
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes;
+please do not open a public issue.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the code rules.
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/mapper/issues); pull requests
+must pass `composer check`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE) © KaririCode Framework
