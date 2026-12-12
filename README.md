@@ -30,6 +30,7 @@ value a rule cannot convert is returned unchanged, never cast or cut.
 - [Objects](#objects)
 - [Results and events](#results-and-events)
 - [Integrations](#integrations)
+- [Limits](#limits)
 - [Errors](#errors)
 - [Conformance](#conformance)
 - [Compatibility](#compatibility)
@@ -284,6 +285,13 @@ The provider binds the registry, the engine and the `AttributeMapper` as
 singletons (bind a `PropertyInspector` and a `PropertyChangeApplier` for
 it). `ObjectMappingProcessor` fills a new copy of its prototype per
 input.
+
+## Limits
+
+- Numeric target names cannot be keys: PHP turns `'0'` into `0`, so target fields are names ([ADR-001](docs/adr/ADR-001-rules-registry-and-checked-field-maps.md)).
+- The value alone does not tell "missing" from `null`: a rule calls `hasSourceField()` ([ADR-002](docs/adr/ADR-002-one-pipeline-per-field.md)).
+- A typo in a source declaration's target name is skipped, not refused, because a source may feed targets that lack the property ([ADR-003](docs/adr/ADR-003-map-declarations-through-the-inspection-ports.md)).
+- `#[Map]` declarations need an implementation of the Inspection ports, such as kariricode/property-inspector ([ADR-003](docs/adr/ADR-003-map-declarations-through-the-inspection-ports.md)).
 
 ## Errors
 
