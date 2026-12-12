@@ -31,6 +31,8 @@ use KaririCode\Mapper\Exception\UnsupportedInputException;
  *     new Pipeline([new ValidationProcessor($validator), new ObjectMappingProcessor($mapper, new CreateCustomer())]);
  *
  * References: kariricode/contract Processor; ADR-003; ADR-006.
+ *
+ * @api
  */
 final readonly class ObjectMappingProcessor implements Processor
 {

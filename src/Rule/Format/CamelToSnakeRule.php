@@ -31,6 +31,8 @@ use KaririCode\Mapper\Core\Words;
  *     ['sort_by' => ['source' => 'sortBy', 'rules' => ['camel_to_snake']]]
  *
  * References: ADR-005; SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class CamelToSnakeRule implements MappingRule
 {

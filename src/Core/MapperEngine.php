@@ -58,6 +58,8 @@ use KaririCode\Mapper\Result\MappingResult;
  *     $result->mapped; // ['fullName' => 'Walmir Silva', 'age' => 30, 'city' => 'Crato']
  *
  * References: ADR-001; ADR-002; ADR-006; SPEC-001.
+ *
+ * @api
  */
 final readonly class MapperEngine
 {

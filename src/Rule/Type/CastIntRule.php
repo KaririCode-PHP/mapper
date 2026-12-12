@@ -30,6 +30,8 @@ use KaririCode\Mapper\Core\NumericValue;
  *     ['age' => ['rules' => ['cast_int']]]
  *
  * References: ADR-005; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class CastIntRule implements MappingRule
 {

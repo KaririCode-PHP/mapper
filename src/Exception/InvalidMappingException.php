@@ -28,6 +28,8 @@ use KaririCode\Exception\ConfigurationException as ConfigurationBase;
  *     throw InvalidMappingException::invalidFieldMap('fullName', 'unknown key "target"');
  *
  * References: ADR-001; ADR-004; SPEC-001 §3.
+ *
+ * @api
  */
 final class InvalidMappingException extends ConfigurationBase implements MapperException
 {

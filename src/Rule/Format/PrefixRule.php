@@ -29,6 +29,8 @@ use KaririCode\Mapper\Core\RuleParameters;
  *     ['sku' => ['rules' => [['prefix', ['prefix' => 'KC-']]]]]
  *
  * References: ADR-005; SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class PrefixRule implements MappingRule
 {

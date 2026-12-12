@@ -31,6 +31,8 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *     ['role' => ['rules' => [['default_value', ['default' => 'member', 'treat_empty' => true]]]]]
  *
  * References: ADR-002; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class DefaultValueRule implements MappingRule
 {

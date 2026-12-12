@@ -29,6 +29,8 @@ use KaririCode\Mapper\Contract\MappingRule;
  *     ['phones' => ['rules' => [['filter_collection', ['remove_empty' => true]]]]]
  *
  * References: ADR-005; SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class FilterCollectionRule implements MappingRule
 {

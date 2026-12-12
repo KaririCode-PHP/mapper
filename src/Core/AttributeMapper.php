@@ -47,6 +47,8 @@ use ReflectionProperty;
  *     $customer = $mapper->map(source: $signUp, target: new Customer())->object;
  *
  * References: kariricode/property-inspector ADR-006 and ADR-008; ADR-003.
+ *
+ * @api
  */
 final readonly class AttributeMapper
 {

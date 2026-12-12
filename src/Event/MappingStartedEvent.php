@@ -25,6 +25,8 @@ namespace KaririCode\Mapper\Event;
  *     $engine = new MapperEngine(observer: static fn(object $event) => $dispatcher->dispatch($event));
  *
  * References: ADR-006; ARFA 1.3 P5.
+ *
+ * @api
  */
 final readonly class MappingStartedEvent
 {

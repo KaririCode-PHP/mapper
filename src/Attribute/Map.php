@@ -42,6 +42,8 @@ use KaririCode\Mapper\Contract\MappingRule;
  *     public string $city;
  *
  * References: ADR-003; SPEC-001 §7.
+ *
+ * @api
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final readonly class Map

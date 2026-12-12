@@ -28,6 +28,8 @@ namespace KaririCode\Mapper\Configuration;
  *     new MapperEngine(configuration: new MapperConfiguration(allowNullOverwrite: true));
  *
  * References: ADR-002; SPEC-001 §8.
+ *
+ * @api
  */
 final readonly class MapperConfiguration
 {

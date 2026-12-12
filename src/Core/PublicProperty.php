@@ -36,6 +36,8 @@ use ReflectionProperty;
  *     PublicProperty::read($address, 'city');     // [true, 'Crato']
  *
  * References: PHP RFC "Property hooks"; PHP RFC "Asymmetric Visibility v2"; ADR-003.
+ *
+ * @api
  */
 final class PublicProperty
 {

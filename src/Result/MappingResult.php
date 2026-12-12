@@ -30,6 +30,8 @@ namespace KaririCode\Mapper\Result;
  *     $result->mappingsFor('age');     // one FieldMapping, type.cast_int
  *
  * References: ADR-002; SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class MappingResult
 {

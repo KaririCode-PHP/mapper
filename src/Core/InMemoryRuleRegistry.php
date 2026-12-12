@@ -46,6 +46,8 @@ use KaririCode\Mapper\Rule\Value\SplitRule;
  *     $registry->register('cents', new CentsRule());
  *
  * References: ADR-001; SPEC-002.
+ *
+ * @api
  */
 final class InMemoryRuleRegistry implements RuleRegistry
 {

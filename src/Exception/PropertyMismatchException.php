@@ -29,6 +29,8 @@ use Throwable;
  *     throw PropertyMismatchException::doesNotFit(property: Customer::class . '::$age', type: 'string');
  *
  * References: ADR-003; ADR-004.
+ *
+ * @api
  */
 final class PropertyMismatchException extends ValidationBase implements MapperException
 {

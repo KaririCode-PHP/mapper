@@ -31,6 +31,8 @@ use Throwable;
  *     }
  *
  * References: ADR-004.
+ *
+ * @api
  */
 interface MapperException extends Throwable
 {

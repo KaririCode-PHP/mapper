@@ -34,6 +34,8 @@ use KaririCode\Mapper\Core\SourcePath;
  *     ['city' => ['source' => 'customer', 'rules' => [['nested_map', ['path' => 'address.city']]]]]
  *
  * References: ADR-003; SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class NestedMapRule implements MappingRule
 {

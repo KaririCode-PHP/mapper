@@ -31,6 +31,8 @@ use KaririCode\Mapper\Core\RuleParameters;
  *     ['phones' => ['source' => 'contacts', 'rules' => [['map_each', ['field' => 'phones']], 'flatten_collection']]]
  *
  * References: ADR-005; SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class FlattenCollectionRule implements MappingRule
 {

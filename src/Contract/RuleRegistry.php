@@ -25,6 +25,8 @@ namespace KaririCode\Mapper\Contract;
  *     $rule = $registry->resolve('cents');
  *
  * References: ADR-001; SPEC-002.
+ *
+ * @api
  */
 interface RuleRegistry
 {

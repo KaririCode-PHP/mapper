@@ -30,6 +30,8 @@ use KaririCode\Mapper\Core\Text;
  *     ['zipCode' => ['rules' => ['cast_string']]]
  *
  * References: ADR-005; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class CastStringRule implements MappingRule
 {

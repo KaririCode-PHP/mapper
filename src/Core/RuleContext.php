@@ -33,6 +33,8 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *     $context->withParameters(['separator' => ', '])->stringParameter('separator'); // ', '
  *
  * References: ADR-001; SPEC-001 §4.
+ *
+ * @api
  */
 final readonly class RuleContext implements MappingContext
 {

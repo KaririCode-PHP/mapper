@@ -31,6 +31,8 @@ use Stringable;
  *     Text::of([1]);  // null
  *
  * References: PHP manual, var_export() and serialize_precision; SPEC-002.
+ *
+ * @api
  */
 final class Text
 {
