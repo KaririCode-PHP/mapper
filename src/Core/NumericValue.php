@@ -30,6 +30,8 @@ namespace KaririCode\Mapper\Core;
  *     NumericValue::integer(1.5);   // null
  *
  * References: PHP manual, is_numeric() and FILTER_VALIDATE_INT; SPEC-002.
+ *
+ * @api
  */
 final class NumericValue
 {

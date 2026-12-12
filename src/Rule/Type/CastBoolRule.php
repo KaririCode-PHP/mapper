@@ -30,6 +30,8 @@ use KaririCode\Mapper\Contract\MappingRule;
  *     ['newsletter' => ['rules' => ['cast_bool']]]
  *
  * References: ADR-005; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class CastBoolRule implements MappingRule
 {

@@ -32,6 +32,8 @@ use KaririCode\Exception\ErrorCode;
  *     $error->errorCode === MapperCode::UnknownRuleAlias; // [MAP_3702]
  *
  * References: ADR-004; kariricode/exception CODE-BLOCKS.md.
+ *
+ * @api
  */
 enum MapperCode: int implements ErrorCode
 {

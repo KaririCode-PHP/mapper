@@ -34,6 +34,8 @@ use KaririCode\Mapper\Core\Text;
  *     ['fullName' => ['source' => 'first', 'rules' => [['concat', ['fields' => ['last']]]]]]
  *
  * References: ADR-002; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class ConcatRule implements MappingRule
 {

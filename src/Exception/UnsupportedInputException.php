@@ -27,6 +27,8 @@ use KaririCode\Exception\ValidationException as ValidationBase;
  *     throw UnsupportedInputException::notAnArray(get_debug_type($input));
  *
  * References: ADR-004; kariricode/contract Processor.
+ *
+ * @api
  */
 final class UnsupportedInputException extends ValidationBase implements MapperException
 {

@@ -32,6 +32,8 @@ namespace KaririCode\Mapper\Contract;
  *     $last = $context->sourceValue('lastName');
  *
  * References: ADR-001; SPEC-001 §4.
+ *
+ * @api
  */
 interface MappingContext
 {

@@ -28,6 +28,8 @@ use KaririCode\Exception\ConfigurationException as ConfigurationBase;
  *     throw InvalidRuleException::unknownAlias('cast_itn');
  *
  * References: ADR-004; SPEC-001 §11.
+ *
+ * @api
  */
 final class InvalidRuleException extends ConfigurationBase implements MapperException
 {

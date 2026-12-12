@@ -30,6 +30,8 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *     $fields = RuleParameters::names($context, 'fields');
  *
  * References: ADR-001; SPEC-002.
+ *
+ * @api
  */
 final class RuleParameters
 {

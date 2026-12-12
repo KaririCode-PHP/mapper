@@ -35,6 +35,8 @@ use ReflectionUnionType;
  *     PropertyType::fits(new ReflectionProperty(Customer::class, 'age'), '41'); // false
  *
  * References: PHP RFC "Scalar Type Hints v5" (strict mode); PHP RFC "Property hooks"; ADR-003.
+ *
+ * @api
  */
 final class PropertyType
 {

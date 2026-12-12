@@ -40,6 +40,8 @@ use KaririCode\Mapper\Exception\ConfigurationException;
  *     $mapper = $container->get(AttributeMapper::class);
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
+ *
+ * @api
  */
 final readonly class MapperServiceProvider implements ServiceProvider
 {

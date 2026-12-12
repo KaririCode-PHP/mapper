@@ -32,6 +32,8 @@ use KaririCode\Mapper\Core\SourcePath;
  *     ['tagNames' => ['source' => 'tags', 'rules' => [['map_each', ['field' => 'name']]]]]
  *
  * References: ADR-005; SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class MapEachRule implements MappingRule
 {

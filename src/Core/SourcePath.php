@@ -31,6 +31,8 @@ namespace KaririCode\Mapper\Core;
  *     SourcePath::find([], 'name');                                         // [false, null]
  *
  * References: SPEC-001 §4.
+ *
+ * @api
  */
 final class SourcePath
 {

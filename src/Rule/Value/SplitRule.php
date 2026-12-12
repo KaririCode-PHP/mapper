@@ -30,6 +30,8 @@ use KaririCode\Mapper\Core\RuleParameters;
  *     ['firstName' => ['source' => 'name', 'rules' => [['split', ['separator' => ' ', 'index' => 0]]]]]
  *
  * References: ADR-002; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class SplitRule implements MappingRule
 {

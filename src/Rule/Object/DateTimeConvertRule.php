@@ -42,6 +42,8 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *     ['birthDate' => ['rules' => [['datetime_convert', ['format' => 'd/m/Y', 'output' => 'object']]]]]
  *
  * References: PHP manual, DateTimeImmutable::createFromFormat(); ADR-005; SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class DateTimeConvertRule implements MappingRule
 {

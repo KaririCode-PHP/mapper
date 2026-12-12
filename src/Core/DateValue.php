@@ -35,6 +35,8 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *     DateValue::parse(value: '31/02/2026', format: 'd/m/Y', zone: new DateTimeZone('UTC')); // null
  *
  * References: PHP manual, DateTimeImmutable::createFromFormat(); ADR-005; SPEC-002 §3.
+ *
+ * @api
  */
 final class DateValue
 {

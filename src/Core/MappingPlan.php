@@ -43,6 +43,8 @@ use ReflectionProperty;
  *     $engine->map($data, $fieldMaps);
  *
  * References: ADR-003; SPEC-001 §7.
+ *
+ * @api
  */
 final class MappingPlan
 {

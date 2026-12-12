@@ -29,6 +29,8 @@ namespace KaririCode\Mapper\Result;
  *     $mapping->after;       // 30
  *
  * References: ADR-002; SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class FieldMapping
 {

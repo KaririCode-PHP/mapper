@@ -31,6 +31,8 @@ use KaririCode\Mapper\Result\MappingResult;
  *     };
  *
  * References: ADR-006; ARFA 1.3 P5.
+ *
+ * @api
  */
 final readonly class MappingCompletedEvent
 {

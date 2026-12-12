@@ -29,6 +29,8 @@ use KaririCode\Exception\ConfigurationException as ConfigurationBase;
  *     throw InvalidAttributeException::nothingToMap(source: SignUp::class, target: Customer::class);
  *
  * References: ADR-003; ADR-004.
+ *
+ * @api
  */
 final class InvalidAttributeException extends ConfigurationBase implements MapperException
 {

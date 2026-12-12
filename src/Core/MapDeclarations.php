@@ -42,6 +42,8 @@ use ReflectionClass;
  *     $from->declarations(incoming: false); // ['name' => [#[Map(target: 'fullName')]]]
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
+ *
+ * @api
  */
 final class MapDeclarations implements PropertyAttributeHandler
 {

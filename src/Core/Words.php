@@ -28,6 +28,8 @@ namespace KaririCode\Mapper\Core;
  *     Words::of('getHTTPResponse code'); // ['get', 'HTTP', 'Response', 'code']
  *
  * References: Unicode general categories; ADR-005; SPEC-002 §5.
+ *
+ * @api
  */
 final class Words
 {

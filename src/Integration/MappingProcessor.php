@@ -30,6 +30,8 @@ use KaririCode\Mapper\Exception\UnsupportedInputException;
  *     new Pipeline([new DeserializationProcessor($serializer, 'json'), new MappingProcessor($engine, ['age' => ['rules' => ['cast_int']]])]);
  *
  * References: kariricode/contract Processor; ADR-006.
+ *
+ * @api
  */
 final readonly class MappingProcessor implements Processor
 {

@@ -32,6 +32,8 @@ use KaririCode\Mapper\Core\RuleParameters;
  *     ['price' => ['rules' => [['cast_float', ['precision' => 2]]]]]
  *
  * References: ADR-005; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class CastFloatRule implements MappingRule
 {

@@ -33,6 +33,8 @@ use UnitEnum;
  *     ['status' => ['rules' => [['enum_convert', ['enum_class' => Status::class]]]]]
  *
  * References: ADR-005; SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class EnumConvertRule implements MappingRule
 {

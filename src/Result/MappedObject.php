@@ -28,6 +28,8 @@ namespace KaririCode\Mapper\Result;
  *     $mapped->result->mappedFields();            // ['fullName', 'age']
  *
  * References: ADR-003.
+ *
+ * @api
  */
 final readonly class MappedObject
 {

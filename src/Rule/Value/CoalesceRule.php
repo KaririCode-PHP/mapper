@@ -30,6 +30,8 @@ use KaririCode\Mapper\Core\RuleParameters;
  *     ['displayName' => ['source' => 'nickname', 'rules' => [['coalesce', ['fallback_fields' => ['firstName', 'email']]]]]]
  *
  * References: ADR-002; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class CoalesceRule implements MappingRule
 {
