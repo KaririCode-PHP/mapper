@@ -86,7 +86,7 @@ declare(strict_types=1);
 
 use KaririCode\Mapper\Core\MapperEngine;
 
-require __DIR__ . '/vendor/autoload.php';
+require 'vendor/autoload.php';
 
 $engine = new MapperEngine();
 
@@ -162,6 +162,7 @@ behaviour.
 ## Objects
 
 ```php
+// illustrative — needs kariricode/property-inspector, the suggested implementation of the Inspection ports
 use KaririCode\Mapper\Attribute\Map;
 use KaririCode\Mapper\Core\AttributeMapper;
 use KaririCode\Mapper\Core\MapperEngine;
@@ -253,8 +254,11 @@ An observer receives a `MappingStartedEvent` (target fields, timestamp)
 and a `MappingCompletedEvent` (result, duration in ms) per call:
 
 ```php
+use KaririCode\Mapper\Core\MapperEngine;
+
 $engine = new MapperEngine(observer: static fn(object $event) => $dispatcher->dispatch($event));
 ```
+// illustrative — needs kariricode/processor-pipeline, a serializer, your field maps and your container
 
 Results and the completed event hold the data: log fields and counts,
 not values.
@@ -262,6 +266,7 @@ not values.
 ## Integrations
 
 ```php
+// illustrative — needs kariricode/processor-pipeline, a serializer, your field maps and your container
 use KaririCode\Mapper\Integration\MappingProcessor;
 use KaririCode\Mapper\Integration\ObjectMappingProcessor;
 use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
