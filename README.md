@@ -271,9 +271,9 @@ not values.
 // illustrative — needs kariricode/processor-pipeline, a serializer, your field maps and your container
 use KaririCode\Mapper\Integration\MappingProcessor;
 use KaririCode\Mapper\Integration\ObjectMappingProcessor;
-use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
+use KaririCode\ProcessorPipeline\Core\Pipeline\Pipeline;
 
-// kariricode/processor-pipeline 3, or anything that takes a contract Processor
+// kariricode/processor-pipeline 4, or anything that takes a contract Processor
 $import = new Pipeline([new DeserializationProcessor($serializer, 'json'), new MappingProcessor($engine, $fieldMaps), $validate]);
 $command = new Pipeline([$validateRequest, new ObjectMappingProcessor($mapper, new CreateCustomer())]);
 
