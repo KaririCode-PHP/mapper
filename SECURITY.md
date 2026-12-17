@@ -14,7 +14,8 @@ vulnerabilities. The fix timeline is agreed per report.
 
 | Version | Status |
 |---|---|
-| 3.1.0 | Supported once tagged; QD-V433 PASS (`docs/quality/QD-V433-COMPLIANCE.md`) |
+| 4.x | Supported |
+| < 4.0 | Not supported |
 | The unpublished 3.1 design (component tarball) | Not supported; object mapping read private properties of the source, wrote private and readonly properties of the target through coercive reflection, and copied ignored properties by convention (see CHANGELOG, Fixed) |
 
 ## Threat Model
