@@ -9,7 +9,7 @@ readers of SPEC-001 §4: a missing required parameter throws
 3705, whatever the value. "Unchanged" means the value given is returned
 as it is (`===`). A missing source field reaches the rules as null.
 
-## 1. Types (`Rule\Type`)
+## 1. Types (`Core\Rule\Type`)
 
 | Alias | Name | Parameters |
 |---|---|---|
@@ -41,7 +41,7 @@ and lower-cased that is `true`, `yes`, `1` or `on` is true, `false`,
 `no`, `0`, `off` or empty is false. Other ints, floats, strings, null
 and other values are unchanged.
 
-## 2. Values (`Rule\Value`)
+## 2. Values (`Core\Rule\Value`)
 
 | Alias | Name | Parameters |
 |---|---|---|
@@ -66,7 +66,7 @@ that position, or null when there is none. Other values are unchanged.
 **`coalesce`**. A value that is not null is returned; otherwise the
 first of `fallback_fields` that exists and is not null, or null.
 
-## 3. Objects (`Rule\Object`)
+## 3. Objects (`Core\Rule\Object`)
 
 | Alias | Name | Parameters |
 |---|---|---|
@@ -92,7 +92,7 @@ values are unchanged.
 SPEC-001 §4; the value found is returned, or null when the path is
 missing. Other values are unchanged.
 
-## 4. Collections (`Rule\Collection`)
+## 4. Collections (`Core\Rule\Collection`)
 
 | Alias | Name | Parameters |
 |---|---|---|
@@ -113,7 +113,7 @@ empty string (`remove_empty`) are dropped; a list is reindexed, a map
 keeps its keys; nested arrays are not walked. Other values are
 unchanged.
 
-## 5. String Formats (`Rule\Format`)
+## 5. String Formats (`Core\Rule\Format`)
 
 | Alias | Name | Parameters |
 |---|---|---|

@@ -20,14 +20,14 @@ src/
 ├── Configuration/  MapperConfiguration
 ├── Contract/       MappingRule, MappingContext, RuleRegistry
 ├── Core/           MapperEngine, RuleContext, InMemoryRuleRegistry, SourcePath, PublicProperty;
-│                   AttributeMapper, MapDeclarations, MappingPlan, PropertyType;
-│                   RuleParameters, NumericValue, Text, DateValue, Words (used by the rules)
+│   │               AttributeMapper, MapDeclarations, MappingPlan, PropertyType;
+│   │               RuleParameters, NumericValue, Text, DateValue, Words (used by the rules)
+│   ├── Result/     MappingResult, FieldMapping, MappedObject
+│   └── Rule/       Type/, Value/, Object/, Collection/, Format/ — the 17 rules
 ├── Event/          MappingStartedEvent, MappingCompletedEvent
 ├── Exception/      MapperCode, the marker MapperException and six final exceptions
 ├── Integration/    MappingProcessor, ObjectMappingProcessor (contract Processor)
-├── Provider/       MapperServiceProvider (kariricode/contract ServiceProvider)
-├── Result/         MappingResult, FieldMapping, MappedObject
-└── Rule/           Type/, Value/, Object/, Collection/, Format/ — the 17 rules
+└── Provider/       MapperServiceProvider (kariricode/contract ServiceProvider)
 ```
 
 ```

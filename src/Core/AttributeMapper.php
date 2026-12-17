@@ -9,7 +9,7 @@ use KaririCode\Contract\Inspection\PropertyChangeApplier;
 use KaririCode\Contract\Inspection\PropertyInspector;
 use KaririCode\Mapper\Attribute\Map;
 use KaririCode\Mapper\Exception\PropertyMismatchException;
-use KaririCode\Mapper\Result\MappedObject;
+use KaririCode\Mapper\Core\Result\MappedObject;
 use ReflectionProperty;
 
 // ── Core: AttributeMapper ────────────────────────────────────────────

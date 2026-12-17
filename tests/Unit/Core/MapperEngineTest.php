@@ -14,9 +14,9 @@ use KaririCode\Mapper\Exception\InvalidMappingException;
 use KaririCode\Mapper\Exception\InvalidRuleException;
 use KaririCode\Mapper\Exception\MapperCode;
 use KaririCode\Mapper\Exception\MapperException;
-use KaririCode\Mapper\Result\FieldMapping;
-use KaririCode\Mapper\Result\MappingResult;
-use KaririCode\Mapper\Rule\Type\CastIntRule;
+use KaririCode\Mapper\Core\Result\FieldMapping;
+use KaririCode\Mapper\Core\Result\MappingResult;
+use KaririCode\Mapper\Core\Rule\Type\CastIntRule;
 use KaririCode\Mapper\Tests\Support\Address;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -45,7 +45,7 @@ final class MapperEngineTest extends TestCase
                 'fullName' => ['source' => 'first', 'rules' => [['concat', ['fields' => ['last']]]]],
                 'age' => ['rules' => [new CastIntRule()]],
                 'years' => ['source' => 'age', 'rules' => ['cast_int']],
-                'score' => ['rules' => [[new \KaririCode\Mapper\Rule\Type\CastFloatRule(), ['precision' => 1]]]],
+                'score' => ['rules' => [[new \KaririCode\Mapper\Core\Rule\Type\CastFloatRule(), ['precision' => 1]]]],
             ],
         );
 

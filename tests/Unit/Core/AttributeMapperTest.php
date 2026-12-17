@@ -18,7 +18,7 @@ use KaririCode\Mapper\Core\SourcePath;
 use KaririCode\Mapper\Exception\InvalidAttributeException;
 use KaririCode\Mapper\Exception\MapperCode;
 use KaririCode\Mapper\Exception\PropertyMismatchException;
-use KaririCode\Mapper\Result\MappedObject;
+use KaririCode\Mapper\Core\Result\MappedObject;
 use KaririCode\Mapper\Tests\Support\Account;
 use KaririCode\Mapper\Tests\Support\ApiPayload;
 use KaririCode\Mapper\Tests\Support\Customer;
