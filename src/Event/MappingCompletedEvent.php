@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Mapper\Event;
 
-use KaririCode\Mapper\Result\MappingResult;
+use KaririCode\Mapper\Core\Result\MappingResult;
 
 // ── Event: MappingCompletedEvent ─────────────────────────────────────
 // Reports a finished mapping and how long it took.

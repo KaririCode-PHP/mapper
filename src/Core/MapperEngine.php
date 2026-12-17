@@ -12,8 +12,8 @@ use KaririCode\Mapper\Event\MappingCompletedEvent;
 use KaririCode\Mapper\Event\MappingStartedEvent;
 use KaririCode\Mapper\Exception\InvalidMappingException;
 use KaririCode\Mapper\Exception\InvalidRuleException;
-use KaririCode\Mapper\Result\FieldMapping;
-use KaririCode\Mapper\Result\MappingResult;
+use KaririCode\Mapper\Core\Result\FieldMapping;
+use KaririCode\Mapper\Core\Result\MappingResult;
 
 // ── Core: MapperEngine ───────────────────────────────────────────────
 // Maps source fields to target fields through per-field rule pipelines.

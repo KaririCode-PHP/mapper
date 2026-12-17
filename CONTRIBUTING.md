@@ -65,7 +65,7 @@ in the QD-V433 record.
    `Exception\MapperException` (ADR-004); `src` throws no SPL exception,
    and messages never quote values.
 9. Calls with three or more arguments name them (Spec V4.3.3 §30).
-10. A new built-in rule gets a class in `Rule/`, an alias in
+10. A new built-in rule gets a class in `Core/Rule/`, an alias in
     `InMemoryRuleRegistry::withDefaults()`, a row in SPEC-002 and tests of
     what it converts, what it leaves unchanged and each parameter.
 

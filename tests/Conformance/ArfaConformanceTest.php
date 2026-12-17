@@ -62,7 +62,7 @@ final class ArfaConformanceTest extends TestCase
         'KaririCode\Mapper\Core\PublicProperty::read',
         'KaririCode\Mapper\Core\PublicProperty::readable',
         'KaririCode\Mapper\Integration\ObjectMappingProcessor::__construct',
-        'KaririCode\Mapper\Result\MappedObject::__construct',
+        'KaririCode\Mapper\Core\Result\MappedObject::__construct',
     ];
 
     private const int MARKER_WIDTH = 72;
@@ -92,7 +92,7 @@ final class ArfaConformanceTest extends TestCase
         'Configuration/MapperConfiguration.php',
         'Core/RuleContext.php',
         'Event/MappingCompletedEvent.php', 'Event/MappingStartedEvent.php',
-        'Result/FieldMapping.php', 'Result/MappedObject.php', 'Result/MappingResult.php',
+        'Core/Result/FieldMapping.php', 'Core/Result/MappedObject.php', 'Core/Result/MappingResult.php',
     ];
 
     /** Where each kariricode/contract and kariricode/exception namespace may be imported (§31). */
@@ -495,7 +495,7 @@ final class ArfaConformanceTest extends TestCase
         $rules = 0;
 
         foreach (self::sourceFiles() as $relative => $code) {
-            if (str_starts_with($relative, 'Rule/')) {
+            if (str_starts_with($relative, 'Core/Rule/')) {
                 ++$rules;
                 $type = self::reflect($relative);
                 self::assertTrue($type->isFinal() && $type->isReadOnly(), $relative);
