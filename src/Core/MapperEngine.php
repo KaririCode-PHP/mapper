@@ -91,7 +91,7 @@ final readonly class MapperEngine
     {
         $plan = [];
 
-        /** @var mixed $definition */
+        /** @var mixed $definition Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         foreach ($fieldMaps as $target => $definition) {
             $plan[] = $this->field(target: $target, definition: $definition);
         }
@@ -124,14 +124,14 @@ final readonly class MapperEngine
     private function mapField(RuleContext $context, array $rules, mixed $default): array
     {
         $source = SourcePath::find($context->sourceData, $context->sourceField);
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $source[1] ?? $default;
         $changes = [];
 
         foreach ($rules as [$rule, $parameters]) {
-            /** @var mixed $before */
+            /** @var mixed $before Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $before = $value;
-            /** @var mixed $value */
+            /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $value = $rule->map($value, $context->withParameters($parameters));
 
             if ($this->configuration->trackMappings && $before !== $value) {
@@ -148,15 +148,14 @@ final readonly class MapperEngine
     private function field(int|string $target, mixed $definition): array
     {
         if (!is_string($target) || $target === '') {
-            throw InvalidMappingException::invalidFieldMap(target: (string) $target, reason: 'a field map is keyed by target field name');
+            throw InvalidMappingException::fieldMapNotKeyedByName((string) $target);
         }
 
         $definition = self::shape(target: $target, definition: $definition);
-        /** @var mixed $source */
         $source = $definition['source'] ?? $target;
 
         if (!is_string($source) || $source === '') {
-            throw InvalidMappingException::invalidFieldMap(target: $target, reason: 'the source is a non-empty path');
+            throw InvalidMappingException::sourcePathEmpty($target);
         }
 
         return [$target, $source, $this->definitions(field: $target, rules: $definition['rules'] ?? []), $definition['default'] ?? null];
@@ -172,14 +171,14 @@ final readonly class MapperEngine
         }
 
         if (!is_array($definition)) {
-            throw InvalidMappingException::invalidFieldMap(target: $target, reason: 'a definition is a source path or an array of source, rules and default');
+            throw InvalidMappingException::definitionMalformed($target);
         }
 
         $unknown = array_diff(array_keys($definition), self::KEYS);
 
         return $unknown === []
             ? $definition
-            : throw InvalidMappingException::invalidFieldMap(target: $target, reason: 'unknown key ' . implode(', ', $unknown) . '; the keys are source, rules and default');
+            : throw InvalidMappingException::definitionKeyUnknown($target);
     }
 
     /**
@@ -188,7 +187,7 @@ final readonly class MapperEngine
     private function definitions(string $field, mixed $rules): array
     {
         if (!is_array($rules) || !array_is_list($rules)) {
-            throw InvalidRuleException::invalidDefinition(field: $field, reason: 'the rules of a field are a list');
+            throw InvalidRuleException::rulesNotAList($field);
         }
 
         return array_map(fn(mixed $definition): array => $this->definition($field, $definition), $rules);
@@ -208,7 +207,7 @@ final readonly class MapperEngine
         }
 
         if (!is_array($definition) || !array_is_list($definition) || count($definition) > 2) {
-            throw InvalidRuleException::invalidDefinition(field: $field, reason: 'a rule is an alias, a MappingRule, or [alias or rule, parameters]');
+            throw InvalidRuleException::ruleMalformed($field);
         }
 
         return [$this->rule($field, $definition[0] ?? null), $this->parameters($field, $definition[1] ?? [])];
@@ -220,7 +219,7 @@ final readonly class MapperEngine
             return $this->registry->resolve($rule);
         }
 
-        return $rule instanceof MappingRule ? $rule : throw InvalidRuleException::invalidDefinition(field: $field, reason: 'the first item names the rule, by alias or as a MappingRule');
+        return $rule instanceof MappingRule ? $rule : throw InvalidRuleException::ruleNameMissing($field);
     }
 
     /**
@@ -229,10 +228,10 @@ final readonly class MapperEngine
     private function parameters(string $field, mixed $parameters): array
     {
         if (!is_array($parameters) || array_filter(array_keys($parameters), is_int(...)) !== []) {
-            throw InvalidRuleException::invalidDefinition(field: $field, reason: 'the parameters of a rule are a map of names to values');
+            throw InvalidRuleException::ruleParametersNotAMap($field);
         }
 
-        /** @var array<string, mixed> $parameters */
+        /** @var array<string, mixed> $parameters the analysers do not narrow the keys of an array from a filter of its keys (E-077) */
         return $parameters;
     }
 

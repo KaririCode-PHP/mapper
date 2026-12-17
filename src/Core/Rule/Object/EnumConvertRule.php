@@ -71,6 +71,6 @@ final readonly class EnumConvertRule implements MappingRule
 
         return is_a(object_or_class: $class, class: UnitEnum::class, allow_string: true)
             ? $class
-            : throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: 'enum_class', expected: 'the name of an enum');
+            : throw InvalidRuleException::enumClassInvalid($context->targetField);
     }
 }

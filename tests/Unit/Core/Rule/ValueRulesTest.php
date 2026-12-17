@@ -110,7 +110,7 @@ final class ValueRulesTest extends RuleTestCase
     public function splitRefusesAnEmptySeparatorOrANegativeIndex(): void
     {
         self::assertRefused(new SplitRule(), ['separator' => ''], MapperCode::InvalidRuleParameter, 'must be a non-empty string, an empty string given.');
-        self::assertRefused(new SplitRule(), ['index' => -1], MapperCode::InvalidRuleParameter, 'must be an integer of 0 or more, -1 given.');
+        self::assertRefused(new SplitRule(), ['index' => -1], MapperCode::InvalidRuleParameter, 'must be an integer of 0 or more.');
         self::assertRefused(new SplitRule(), ['index' => '0'], MapperCode::InvalidRuleParameter, 'must be an integer, string given.');
     }
 

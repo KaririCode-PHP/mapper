@@ -46,7 +46,7 @@ final readonly class ConcatRule implements MappingRule
         $separator = $context->stringParameter('separator', ' ');
         $parts = [];
 
-        /** @var mixed $part */
+        /** @var mixed $part Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         foreach ([$value, ...array_map($context->sourceValue(...), $fields)] as $part) {
             $text = $part === null ? '' : Text::of($part);
 

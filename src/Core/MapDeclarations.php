@@ -88,15 +88,16 @@ final class MapDeclarations implements PropertyAttributeHandler
             return;
         }
 
-        $reason = match (true) {
-            $attribute->source !== null && $attribute->target !== null => 'it sets both source and target; set target on a source property, source on a target property',
-            $attribute->source === '' => 'its source path is empty',
-            $attribute->target === '' => 'its target property is empty',
-            default => null,
-        };
+        if ($attribute->source !== null && $attribute->target !== null) {
+            throw InvalidAttributeException::mapSetsSourceAndTarget($this->class . '::$' . $propertyName);
+        }
 
-        if ($reason !== null) {
-            throw InvalidAttributeException::invalidArguments(property: $this->class . '::$' . $propertyName, reason: $reason);
+        if ($attribute->source === '') {
+            throw InvalidAttributeException::mapSourceEmpty($this->class . '::$' . $propertyName);
+        }
+
+        if ($attribute->target === '') {
+            throw InvalidAttributeException::mapTargetEmpty($this->class . '::$' . $propertyName);
         }
 
         $this->maps[$propertyName][] = $attribute;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Mapper\Exception;
 
+use KaririCode\Exception\ErrorCode;
 use KaririCode\Exception\ValidationException as ValidationBase;
 use Throwable;
 
@@ -34,16 +35,40 @@ use Throwable;
  */
 final class PropertyMismatchException extends ValidationBase implements MapperException
 {
+    /** The property, as Class::$name, the mapped value does not fit. */
+    public private(set) ?string $property = null;
+
+    /** The debug type of the mapped value. */
+    public private(set) ?string $givenType = null;
+
+    /** The class whose copy refused the mapped values. */
+    public private(set) ?string $class = null;
+
+    /**
+     * @deprecated 4.1.0 Private in 5.0.0: build it through its named constructors (Specification 4.8.1 §8.4; ADR-008).
+     */
+    public function __construct(ErrorCode $errorCode, string $message, ?Throwable $previous = null)
+    {
+        parent::__construct(errorCode: $errorCode, message: $message, previous: $previous);
+    }
+
     /**
      * @param string $property the property as Class::$name
      */
     public static function doesNotFit(string $property, string $type): self
     {
-        return new self(MapperCode::PropertyMismatch, 'The mapped value of ' . self::quote($property) . " does not fit it ({$type} given).");
+        $mismatch = new self(MapperCode::PropertyMismatch, 'The mapped value of ' . self::quote($property) . " does not fit it ({$type} given).");
+        $mismatch->property = $property;
+        $mismatch->givenType = $type;
+
+        return $mismatch;
     }
 
     public static function rejected(string $class, Throwable $previous): self
     {
-        return new self(errorCode: MapperCode::PropertyMismatch, message: 'A copy of ' . self::quote($class) . ' refused the mapped values; the previous exception names the property.', previous: $previous);
+        $rejected = new self(errorCode: MapperCode::PropertyMismatch, message: 'A copy of ' . self::quote($class) . ' refused the mapped values; the previous exception names the property.', previous: $previous);
+        $rejected->class = $class;
+
+        return $rejected;
     }
 }

@@ -84,7 +84,7 @@ final class RuleContextTest extends TestCase
         yield 'bool missing' => [static fn(RuleContext $c): mixed => $c->boolParameter('missing'), MapperCode::MissingRuleParameter, 'needs the parameter "missing".'];
         yield 'array from text' => [static fn(RuleContext $c): mixed => $c->arrayParameter('text'), MapperCode::InvalidRuleParameter, 'must be an array, string given.'];
         yield 'array missing' => [static fn(RuleContext $c): mixed => $c->arrayParameter('missing'), MapperCode::MissingRuleParameter, 'needs the parameter "missing".'];
-        yield 'below a minimum' => [static fn(RuleContext $c): mixed => RuleParameters::atLeast(context: $c, name: 'int', default: null, minimum: 4), MapperCode::InvalidRuleParameter, 'must be an integer of 4 or more, 3 given.'];
+        yield 'below a minimum' => [static fn(RuleContext $c): mixed => RuleParameters::atLeast(context: $c, name: 'int', default: null, minimum: 4), MapperCode::InvalidRuleParameter, 'must be an integer of 4 or more.'];
         yield 'an empty string' => [static fn(RuleContext $c): mixed => RuleParameters::nonEmpty($c, 'empty'), MapperCode::InvalidRuleParameter, 'must be a non-empty string, an empty string given.'];
         yield 'names from a map' => [static fn(RuleContext $c): mixed => RuleParameters::names($c, 'map'), MapperCode::InvalidRuleParameter, 'must be a list of field names, a map given.'];
     }

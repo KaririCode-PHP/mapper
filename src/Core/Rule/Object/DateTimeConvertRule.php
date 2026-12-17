@@ -76,7 +76,7 @@ final readonly class DateTimeConvertRule implements MappingRule
 
         return in_array(needle: $output, haystack: self::OUTPUTS, strict: true)
             ? $output
-            : throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: 'output', expected: '"auto", "string" or "object"', given: var_export($output, true));
+            : throw InvalidRuleException::dateOutputInvalid($context->targetField);
     }
 
     private static function placed(DateTimeImmutable $date, DateTimeZone $zone, MappingContext $context): DateTimeImmutable
