@@ -66,7 +66,7 @@ final class CollectionRulesTest extends RuleTestCase
     #[Test]
     public function flattenRefusesADepthBelowOne(): void
     {
-        self::assertRefused(new FlattenCollectionRule(), ['depth' => 0], MapperCode::InvalidRuleParameter, 'must be an integer of 1 or more, 0 given.', value: []);
+        self::assertRefused(new FlattenCollectionRule(), ['depth' => 0], MapperCode::InvalidRuleParameter, 'must be an integer of 1 or more.', value: []);
         self::assertRefused(new FlattenCollectionRule(), ['depth' => '2'], MapperCode::InvalidRuleParameter, 'must be an integer, string given.', value: []);
     }
 

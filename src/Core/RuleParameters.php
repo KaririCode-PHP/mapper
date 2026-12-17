@@ -41,7 +41,7 @@ final class RuleParameters
 
         return $value >= $minimum
             ? $value
-            : throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: $name, expected: "an integer of {$minimum} or more", given: (string) $value);
+            : throw InvalidRuleException::parameterBelowMinimum(field: $context->targetField, parameter: $name, minimum: $minimum);
     }
 
     /**
@@ -53,7 +53,7 @@ final class RuleParameters
 
         return $value !== ''
             ? $value
-            : throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: $name, expected: 'a non-empty string', given: 'an empty string');
+            : throw InvalidRuleException::parameterEmpty(field: $context->targetField, parameter: $name);
     }
 
     /**
@@ -66,16 +66,16 @@ final class RuleParameters
         $names = $context->arrayParameter($name);
 
         if (!array_is_list($names)) {
-            throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: $name, expected: 'a list of field names', given: 'a map');
+            throw InvalidRuleException::parameterNotAList(field: $context->targetField, parameter: $name);
         }
 
         foreach ($names as $path) {
             if (!is_string($path) || $path === '') {
-                throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: $name, expected: 'a list of field names', given: 'a list holding ' . get_debug_type($path));
+                throw InvalidRuleException::parameterListHoldsANonName(field: $context->targetField, parameter: $name, givenType: get_debug_type($path));
             }
         }
 
-        /** @var list<non-empty-string> $names */
+        /** @var list<non-empty-string> $names the analysers do not carry a check of each item in a loop to the type of the list (E-077) */
         return $names;
     }
 }

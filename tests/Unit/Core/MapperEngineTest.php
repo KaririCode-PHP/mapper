@@ -240,7 +240,7 @@ final class MapperEngineTest extends TestCase
         yield 'a list instead of a map' => [[['source' => 'a', 'target' => 'b']], MapperCode::InvalidFieldMap, 'Invalid field map for target "0": a field map is keyed by target field name.'];
         yield 'an empty target' => [['' => 'a'], MapperCode::InvalidFieldMap, 'Invalid field map for target "": a field map is keyed by target field name.'];
         yield 'a definition of another type' => [['a' => 1], MapperCode::InvalidFieldMap, 'Invalid field map for target "a": a definition is a source path or an array of source, rules and default.'];
-        yield 'an unknown key' => [['a' => ['source' => 'b', 'target' => 'c', 'cast' => 1]], MapperCode::InvalidFieldMap, 'Invalid field map for target "a": unknown key target, cast; the keys are source, rules and default.'];
+        yield 'an unknown key' => [['a' => ['source' => 'b', 'target' => 'c', 'cast' => 1]], MapperCode::InvalidFieldMap, 'Invalid field map for target "a": a definition takes only the keys source, rules and default.'];
         yield 'an empty source' => [['a' => ''], MapperCode::InvalidFieldMap, 'Invalid field map for target "a": the source is a non-empty path.'];
         yield 'a source of another type' => [['a' => ['source' => ['b']]], MapperCode::InvalidFieldMap, 'Invalid field map for target "a": the source is a non-empty path.'];
         yield 'rules that are not a list' => [['a' => ['rules' => ['x' => 'cast_int']]], MapperCode::InvalidRuleDefinition, 'Invalid rule definition for field "a": the rules of a field are a list.'];

@@ -45,7 +45,7 @@ final readonly class CoalesceRule implements MappingRule
                 return $value;
             }
 
-            /** @var mixed $value */
+            /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $value = $context->sourceValue($field);
         }
 

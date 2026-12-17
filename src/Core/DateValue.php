@@ -54,7 +54,7 @@ final class DateValue
         try {
             return new DateTimeZone($timezone);
         } catch (Exception) {
-            throw InvalidRuleException::invalidParameter(field: $context->targetField, parameter: 'timezone', expected: 'a time zone identifier', given: var_export($timezone, true));
+            throw InvalidRuleException::timezoneInvalid($context->targetField);
         }
     }
 }

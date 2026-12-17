@@ -30,6 +30,8 @@ kariricode/contract container ─► MapperServiceProvider: registry, engine, At
 | [ADR-005](adr/ADR-005-conversions-without-loss.md) | Casts, dates, enums and collections without loss |
 | [ADR-006](adr/ADR-006-observer-and-contract-integrations.md) | The observer, the contract Processor and ServiceProvider |
 | [ADR-007](adr/ADR-007-toolchain-through-kcode.md) | Quality gates through KaririCode Devkit 1.3.1 |
+| [ADR-008](adr/ADR-008-specification-4.8.1-failures-and-a-map-lane.md) | Specification 4.8.1: one rule per named constructor, typed failure data, a map lane |
 | [SPEC-001](spec/SPEC-001-mapping-engine.md) | The engine: field maps, rules, context, registry, results, objects, events, integrations |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 17 rules |
+| [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 4.1.0 against Specification 4.8.1 |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |

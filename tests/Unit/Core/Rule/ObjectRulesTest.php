@@ -113,8 +113,9 @@ final class ObjectRulesTest extends RuleTestCase
         $rule = new DateTimeConvertRule();
 
         self::assertRefused($rule, ['format' => ''], MapperCode::InvalidRuleParameter, 'must be a non-empty string, an empty string given.');
-        self::assertRefused($rule, ['output' => 'array'], MapperCode::InvalidRuleParameter, 'must be "auto", "string" or "object", \'array\' given.');
-        self::assertRefused($rule, ['timezone' => 'Mars/Olympus'], MapperCode::InvalidRuleParameter, 'must be a time zone identifier, \'Mars/Olympus\' given.');
+        // The rejected value stays out of the message (E-047; ADR-008).
+        self::assertRefused($rule, ['output' => 'array'], MapperCode::InvalidRuleParameter, 'must be "auto", "string" or "object".');
+        self::assertRefused($rule, ['timezone' => 'Mars/Olympus'], MapperCode::InvalidRuleParameter, 'must be a time zone identifier.');
         self::assertRefused($rule, ['timezone' => ''], MapperCode::InvalidRuleParameter, 'must be a non-empty string, an empty string given.');
     }
 

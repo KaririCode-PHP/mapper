@@ -1,0 +1,14 @@
+{
+    "schema_version": "1.0",
+    "php_version": "8.4.28",
+    "lanes": {
+        "mapper-map/jit": {
+            "instructions": 86154424,
+            "ratio": null
+        },
+        "mapper-map/opcache": {
+            "instructions": 107081092,
+            "ratio": null
+        }
+    }
+}

@@ -77,7 +77,7 @@ final readonly class AttributeMapper
             return $target;
         }
 
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         foreach ($mapped as $property => $value) {
             if (!PropertyType::fits(new ReflectionProperty($target, $property), $value)) {
                 throw PropertyMismatchException::doesNotFit(property: $target::class . '::$' . $property, type: get_debug_type($value));

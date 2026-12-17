@@ -110,7 +110,7 @@ final class TypeRulesTest extends RuleTestCase
     #[Test]
     public function castFloatRefusesANegativeOrMistypedPrecision(): void
     {
-        self::assertRefused(new CastFloatRule(), ['precision' => -1], MapperCode::InvalidRuleParameter, 'must be an integer of 0 or more, -1 given.', value: 1.5);
+        self::assertRefused(new CastFloatRule(), ['precision' => -1], MapperCode::InvalidRuleParameter, 'must be an integer of 0 or more.', value: 1.5);
         self::assertRefused(new CastFloatRule(), ['precision' => '2'], MapperCode::InvalidRuleParameter, 'must be an integer, string given.', value: 1.5);
     }
 
