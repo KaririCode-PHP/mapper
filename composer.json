@@ -34,7 +34,7 @@
         "kariricode/exception": "^2.0.3"
     },
     "suggest": {
-        "kariricode/property-inspector": "Implements the kariricode/contract PropertyInspector and PropertyChangeApplier that AttributeMapper reads #[Map] declarations and writes copies of the target with (^3.0)"
+        "kariricode/property-inspector": "Implements the kariricode/contract PropertyInspector and PropertyChangeApplier that AttributeMapper reads #[Map] declarations and writes copies of the target with (^4.0)"
     },
     "autoload": {
         "psr-4": {
