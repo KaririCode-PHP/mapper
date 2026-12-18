@@ -287,6 +287,13 @@ singletons (bind a `PropertyInspector` and a `PropertyChangeApplier` for
 it). `ObjectMappingProcessor` fills a new copy of its prototype per
 input.
 
+kariricode/framework 6.1 boots `MapperServiceProvider` without being told: the
+package declares it under `extra.kariricode.providers` of its
+composer.json, and `PackageManifest` reads it from the installed
+packages. An application that needs another configuration passes its own
+instance to `PackageManifest::providers()`, which takes the place of the
+declared one.
+
 ## Limits
 
 - Numeric target names cannot be keys: PHP turns `'0'` into `0`, so target fields are names ([ADR-001](docs/adr/ADR-001-rules-registry-and-checked-field-maps.md)).

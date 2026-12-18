@@ -95,7 +95,10 @@
                 "level": 2
             },
             "spec": "4.8.1",
-            "error-code-range": "MAP 3700–3799"
+            "error-code-range": "MAP 3700–3799",
+            "providers": [
+                "KaririCode\\Mapper\\Provider\\MapperServiceProvider"
+            ]
         },
         "branch-alias": {
             "dev-main": "4.x-dev"
