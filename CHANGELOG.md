@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Adopt admitted DevKit 1.14.0 and the first-party E-099 cognitive complexity rule, verifying signed release provenance in CI.
+
 ## [4.2.0] - 2026-12-18
 
 ### Added
