@@ -563,9 +563,11 @@ final class AttributeMapperTest extends TestCase
         }, target: new Customer());
     }
 
-    /** The identifier as kariricode/exception quotes it in a message. */
+    /** The documented 128-character limit also applies to anonymous class paths. */
     private static function quoted(string $identifier): string
     {
-        return json_encode($identifier, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $text = mb_strlen($identifier, 'UTF-8') > 128 ? mb_substr($identifier, 0, 128, 'UTF-8') . '…' : $identifier;
+
+        return json_encode($text, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 }
