@@ -8,20 +8,22 @@
 [![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%202-blue)](SECURITY.md)
 [![Spec](https://img.shields.io/badge/Spec-4.8.1-blue)](https://github.com/KaririCode-PHP/specification/releases/tag/v4.8.1)
 
-Maps objects and arrays through #[Map] declarations and per-field rule pipelines, checking every value against its type.
+Maps objects and arrays through #[Map] declarations and per-field rule pipelines, with type-checked object copies.
 
-Object and array mapping for PHP 8.4: a request DTO into an entity, an
-entity into a response, a decoded payload into the fields the next step
-expects. Each target field reads a source path and passes the value
-through a pipeline of rules (casts, defaults, joins, splits, dates,
-enums, nested values, collections, string formats). Objects map through
-`#[Map]` declarations on either side and same-name convention between
-public properties; the result is a type-checked **copy** of the target,
-so readonly classes work and the target you pass in never changes. A
-value a rule cannot convert is returned unchanged, never cast or cut.
+Every layer has its own shape for the same data: a request DTO is not the
+entity, and the entity is not what the API returns. Code that copies one into
+the other field by field is repetitive, and a cast in the wrong place changes a
+value without anyone noticing. This library lets you declare the copy instead:
+where each field comes from, and which rules convert it.
+
+Use it to fill entities or commands from request DTOs, build response views
+from entities, rename and cast the fields of a decoded payload, or map records
+between two systems. It works on arrays, and on objects through attributes. It
+needs no framework and no running service.
 
 ## Contents
 
+- [Overview](#overview)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -42,37 +44,84 @@ value a rule cannot convert is returned unchanged, never cast or cut.
 - [Changelog](#changelog)
 - [License](#license)
 
+## Overview
+
+Mapping starts from the target: each target field names its source and the
+rules its value passes through. With arrays you write that as a field map; with
+objects you declare it with `#[Map]` on either class, and public properties of
+the same name are copied without a declaration. The target you pass in never
+changes: you receive a copy.
+
+| You want to | Use | See |
+|---|---|---|
+| turn a request DTO into an entity or a command | `#[Map]` on the DTO, or on the target | [Objects](#objects) |
+| build a readonly response view from an entity | `#[Map]` on the view | [Objects](#objects) |
+| rename, cast and flatten the fields of a JSON payload | a field map | [Usage](#usage) |
+| fill one field from several, or from the first that has a value | `concat`, `coalesce` | [Rules](#rules) |
+| map records inside an import or a queue consumer | the pipeline processors | [Integrations](#integrations) |
+
+The mapper copies and converts; it does not decide whether a value is
+acceptable. That is the work of kariricode/validator. For writing an object as
+plain data and reading it back from the same rules there is
+kariricode/normalizer, and for rows of a database kariricode/orm. Building the
+target instance stays with the application.
+
 ## Features
 
-- **17 rules** — types (`cast_int`, `cast_float`, `cast_string`,
-  `cast_bool`), values (`default_value`, `concat`, `split`, `coalesce`),
-  objects (`datetime_convert`, `enum_convert`, `nested_map`),
-  collections (`map_each`, `flatten_collection`, `filter_collection`)
-  and string formats (`snake_to_camel`, `camel_to_snake`, `prefix`) —
-  and a registry for your own (SPEC-002).
-- **Field maps checked before the data** — every target, source path,
-  rule definition and alias is checked on the first call, whatever the
-  data, so a typo throws instead of losing a field (ADR-001).
-- **Conversions without loss** — `cast_int` never cuts a fraction,
-  floats keep every digit as text, dates are read strictly in their
-  format, collections keep every item (ADR-005).
-- **Dual declarations** — `#[Map(target: …)]` on a source property,
-  `#[Map(source: …)]` on a target property, or same-name convention for
-  public properties; private state only where a declaration opts it in
-  (ADR-003).
-- **Copies, typed** — the mapped values go into a copy of the target
-  through the kariricode/contract `PropertyChangeApplier`, each checked
-  against its property's type without coercion (ADR-003).
-- **Integrations** — `MappingProcessor` and `ObjectMappingProcessor` for
-  pipelines (contract `Processor`), a `ServiceProvider`, an observer for
-  events (ADR-006).
-- **No dependencies** beyond kariricode/contract and
-  kariricode/exception.
+**Two ways to map**
+
+| | Field map | `#[Map]` declarations |
+|---|---|---|
+| From | an array, or objects inside it by dotted path | an object |
+| To | an array of named fields | a copy of an object you pass in, readonly classes included |
+| Declared in | an array you write | the source class, the target class or both; public properties of the same name need nothing |
+| Type check | none; the rules convert | every value must fit its property, without coercion |
+| Needs | this package | kariricode/property-inspector or your own implementation of two ports |
+| Section | [Field maps](#field-maps) | [Objects](#objects) |
+
+**Conversions**: 17 built-in rules, chained per field. [Rules](#rules) lists them.
+
+- **Casts** to int, float, string and bool that never cut a fraction or guess a
+  word; the value comes back unchanged instead
+  ([ADR-005](docs/adr/ADR-005-conversions-without-loss.md)).
+- **Values from several fields**: a default, the first field that is not null,
+  fields joined into one, one string split into parts.
+- **Dates and enums**: text or timestamps to dates and back, in a format and
+  time zone you name; enum cases to values and back.
+- **Nested data**: the value at a path inside an array or object, one field out
+  of each record of a list, nested lists flattened, empty items removed.
+- **Text**: snake_case and camelCase, a prefix added or removed.
+- **Your own rules**: register a rule under an alias, or put an instance in the
+  map. The readers that the built-in rules use for paths, numbers, dates, text
+  and parameters are public ([Field maps](#field-maps)).
+
+**Control over what is copied**
+
+- **Private state stays private**: a private property is read or written only
+  where a declaration opens it, and any property can be ignored
+  ([Objects](#objects)).
+- **Missing and null are told apart**: a default fills a gap, a null does not
+  overwrite the target unless you ask for it ([Field maps](#field-maps)).
+- **Mistakes in a map are found early**: an unknown alias or key throws before
+  the data is read
+  ([ADR-001](docs/adr/ADR-001-rules-registry-and-checked-field-maps.md)).
+- **Record of mappings and events**: which rule changed which value, and an
+  optional observer for the start and end of each call
+  ([Results and events](#results-and-events)).
+
+**Integrations** ([details](#integrations))
+
+- **Pipelines**: a processor for arrays and one for objects, for
+  kariricode/processor-pipeline or any consumer of the kariricode/contract
+  `Processor` port.
+- **Containers**: a service provider for kariricode/contract containers, which
+  kariricode/framework boots without configuration.
 
 ## Requirements
 
 PHP 8.4 or later, with the mbstring extension.
-The candidate supports KaririCode Exception 2.x and 3.x.
+Composer installs kariricode/contract and kariricode/exception (2.0.3 or
+later, or 3.x).
 
 ## Installation
 
@@ -88,9 +137,9 @@ composer require kariricode/property-inspector   # only for mapping objects
 
 declare(strict_types=1);
 
-use KaririCode\Mapper\Core\MapperEngine;
-
 require 'vendor/autoload.php';
+
+use KaririCode\Mapper\Core\MapperEngine;
 
 $engine = new MapperEngine();
 
@@ -104,8 +153,18 @@ $fields = $engine->map(
         'role' => ['default' => 'member'],
     ],
 )->mapped;
-// ['fullName' => 'Walmir Silva', 'age' => 41, 'newsletter' => true, 'city' => 'Crato', 'role' => 'member']
+
+assert($fields === [
+    'fullName' => 'Walmir Silva',
+    'age' => 41,
+    'newsletter' => true,
+    'city' => 'Crato',
+    'role' => 'member',
+]);
 ```
+
+`$fields` holds the five target fields with their types: the age is an int, the
+city came from the nested address, and the role from its default.
 
 ## Field maps
 
@@ -164,6 +223,8 @@ Values a rule does not handle, and values it cannot convert (`1.9` for
 behaviour.
 
 ## Objects
+
+A request DTO becomes an entity, and the entity a readonly view:
 
 ```php
 // illustrative — needs kariricode/property-inspector, the suggested implementation of the Inspection ports
@@ -262,7 +323,6 @@ use KaririCode\Mapper\Core\MapperEngine;
 
 $engine = new MapperEngine(observer: static fn(object $event) => $dispatcher->dispatch($event));
 ```
-// illustrative — needs kariricode/processor-pipeline, a serializer, your field maps and your container
 
 Results and the completed event hold the data: log fields and counts,
 not values.
@@ -275,7 +335,7 @@ use KaririCode\Mapper\Integration\MappingProcessor;
 use KaririCode\Mapper\Integration\ObjectMappingProcessor;
 use KaririCode\ProcessorPipeline\Core\Pipeline\Pipeline;
 
-// kariricode/processor-pipeline 4, or anything that takes a contract Processor
+// kariricode/processor-pipeline, or anything that takes a contract Processor
 $import = new Pipeline([new DeserializationProcessor($serializer, 'json'), new MappingProcessor($engine, $fieldMaps), $validate]);
 $command = new Pipeline([$validateRequest, new ObjectMappingProcessor($mapper, new CreateCustomer())]);
 
@@ -297,10 +357,28 @@ declared one.
 
 ## Limits
 
-- Numeric target names cannot be keys: PHP turns `'0'` into `0`, so target fields are names ([ADR-001](docs/adr/ADR-001-rules-registry-and-checked-field-maps.md)).
-- The value alone does not tell "missing" from `null`: a rule calls `hasSourceField()` ([ADR-002](docs/adr/ADR-002-one-pipeline-per-field.md)).
-- A typo in a source declaration's target name is skipped, not refused, because a source may feed targets that lack the property ([ADR-003](docs/adr/ADR-003-map-declarations-through-the-inspection-ports.md)).
-- `#[Map]` declarations need an implementation of the Inspection ports, such as kariricode/property-inspector ([ADR-003](docs/adr/ADR-003-map-declarations-through-the-inspection-ports.md)).
+- Objects inside objects are not mapped: a property that holds another DTO is
+  copied as it is. Map it with a call of its own, or write a rule for it
+  ([SPEC-001](docs/spec/SPEC-001-mapping-engine.md)).
+- One call maps one record; for a list, call the mapper per record. A field map
+  writes a flat array: a dot in a target name is part of the name
+  ([SPEC-001](docs/spec/SPEC-001-mapping-engine.md)).
+- A value a rule cannot convert is passed on unchanged. An object refuses it by
+  its property type; an array does not, so validate the mapped fields
+  ([ADR-005](docs/adr/ADR-005-conversions-without-loss.md)).
+- A misspelled parameter name of a rule is not refused: an optional parameter
+  then keeps its default ([SPEC-001](docs/spec/SPEC-001-mapping-engine.md)).
+- A typo in a source declaration's target name is skipped, not refused, because
+  a source may feed targets that lack the property
+  ([ADR-003](docs/adr/ADR-003-map-declarations-through-the-inspection-ports.md)).
+- Numeric target names cannot be keys: PHP turns `'0'` into `0`, so target
+  fields are names
+  ([ADR-001](docs/adr/ADR-001-rules-registry-and-checked-field-maps.md)).
+- The value alone does not tell "missing" from `null`: a rule calls
+  `hasSourceField()` ([ADR-002](docs/adr/ADR-002-one-pipeline-per-field.md)).
+- `#[Map]` declarations need an implementation of the Inspection ports, such as
+  kariricode/property-inspector
+  ([ADR-003](docs/adr/ADR-003-map-declarations-through-the-inspection-ports.md)).
 
 ## Errors
 
@@ -324,14 +402,16 @@ that a handler reads instead of the message: `$field`, `$parameter`,
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md); the records of earlier versions stay in [docs/quality](docs/quality).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md).
 
 | Standard | Declared in `composer.json` |
 |---|---|
 | KaririCode Specification | 4.8.1 |
 | ARFA | 1.3, level 1 |
-| OWASP ASVS | 5.0, level 2 |
+| [OWASP ASVS](SECURITY.md#asvs-50) | 5.0, level 2 |
 | Error codes | MAP 3700–3799 |
+
+The records of earlier versions stay in [docs/quality](docs/quality).
 
 ## Compatibility
 
@@ -339,9 +419,11 @@ The 35 public types tagged `@api` are covered: within 4.x, a release does not re
 
 ## Development
 
-The quality gates run through KaririCode Devkit (`kcode` 1.14.0), with
+The quality gates run through
+[KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`), with
 the configs committed at the root; there is no `require-dev`, Docker or
-Makefile.
+Makefile. Install once the release that [ci.yml](.github/workflows/ci.yml) pins
+by version and SHA-256, then run:
 
 ```bash
 composer install     # the runtime dependencies, from composer.lock
@@ -354,7 +436,7 @@ composer sbom        # CycloneDX 1.5 to sbom.cdx.json
 
 | Gate | Result |
 |---|---|
-| Tests | unit, integration and conformance suites; 100 % of lines covered |
+| Tests | unit, integration and conformance suites |
 | Static analysis | PHPStan level max (strict and PHPUnit rules), Psalm error level 1 |
 | Mutation testing | MSI recorded in [QD-V480](docs/quality/QD-V480-COMPLIANCE.md) |
 | Instruction counts | the mapping lane within 1% of its baseline (§13.4) |

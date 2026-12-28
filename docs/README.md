@@ -2,7 +2,7 @@
 
 ## Architecture
 
-```
+```text
 array of fields + field map ────────────► MapperEngine::map(data, fieldMaps)
                                              │  every target, definition and alias checked first (InvalidMappingException, InvalidRuleException)
 source object + target instance             │  MappingStartedEvent ─► observer
@@ -34,4 +34,5 @@ kariricode/contract container ─► MapperServiceProvider: registry, engine, At
 | [SPEC-001](spec/SPEC-001-mapping-engine.md) | The engine: field maps, rules, context, registry, results, objects, events, integrations |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 17 rules |
 | [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 4.1.0 against Specification 4.8.1 |
+| [QD-V460-COMPLIANCE](quality/QD-V460-COMPLIANCE.md) | Measured gate results of 4.0.0 against Specification 4.6 |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |

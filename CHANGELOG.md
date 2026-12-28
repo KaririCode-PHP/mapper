@@ -14,6 +14,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - Adopt admitted DevKit 1.14.0 and the first-party E-099 cognitive complexity rule, verifying signed release provenance in CI.
 
+### Documentation
+
+- The README now opens with what the library is for, its use cases and its
+  feature families (Specification 4.11.0 §17.2, E-101). *Limits* also covers
+  nested objects, lists of records, unconverted values in arrays and misspelled
+  parameter names.
+
 ## [4.2.1] - 2026-12-20
 
 ### Documentation
