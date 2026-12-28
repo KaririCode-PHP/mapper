@@ -14,6 +14,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - Adopt admitted DevKit 1.14.0 and the first-party E-099 cognitive complexity rule, verifying signed release provenance in CI.
 
+## [4.2.1] - 2026-12-20
+
+### Documentation
+
+- Route private vulnerability reports to security@kariricode.org and clarify the
+  support boundaries in `SECURITY.md`. No runtime changes.
+
 ## [4.2.0] - 2026-12-18
 
 ### Added
