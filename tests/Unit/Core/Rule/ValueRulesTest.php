@@ -16,6 +16,7 @@ use KaririCode\Mapper\Tests\Support\Address;
 use KaririCode\Mapper\Tests\Support\Label;
 use KaririCode\Mapper\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: ValueRulesTest ─────────────────────────────────────────────
@@ -47,6 +48,7 @@ final class ValueRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function defaultValueNeedsADefault(): void
     {
         self::assertRefused(new DefaultValueRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "default".');
@@ -80,6 +82,7 @@ final class ValueRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function concatNeedsAListOfFieldNames(): void
     {
         self::assertRefused(new ConcatRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "fields".');
@@ -107,6 +110,7 @@ final class ValueRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function splitRefusesAnEmptySeparatorOrANegativeIndex(): void
     {
         self::assertRefused(new SplitRule(), ['separator' => ''], MapperCode::InvalidRuleParameter, 'must be a non-empty string, an empty string given.');
@@ -131,6 +135,7 @@ final class ValueRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function coalesceNeedsAListOfFieldNames(): void
     {
         self::assertRefused(new CoalesceRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "fallback_fields".', value: 'set');

@@ -16,6 +16,7 @@ use KaririCode\Mapper\Tests\Support\Label;
 use KaririCode\Mapper\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use stdClass;
 
@@ -108,6 +109,7 @@ final class TypeRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function castFloatRefusesANegativeOrMistypedPrecision(): void
     {
         self::assertRefused(new CastFloatRule(), ['precision' => -1], MapperCode::InvalidRuleParameter, 'must be an integer of 0 or more.', value: 1.5);
@@ -187,5 +189,21 @@ final class TypeRulesTest extends RuleTestCase
             ['type.cast_int', 'type.cast_float', 'type.cast_string', 'type.cast_bool'],
             [(new CastIntRule())->name(), (new CastFloatRule())->name(), (new CastStringRule())->name(), (new CastBoolRule())->name()],
         );
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function valuesThatWouldLoseMeaningAreLeftAsTheyAre(): void
+    {
+        foreach ([
+            [new CastIntRule(), '4.5'],
+            [new CastIntRule(), '12abc'],
+            [new CastIntRule(), '9223372036854775808'],
+            [new CastFloatRule(), '1e999'],
+            [new CastFloatRule(), 9_007_199_254_740_993],
+            [new CastBoolRule(), 'maybe'],
+        ] as [$rule, $value]) {
+            self::assertMaps($value, $rule, $value);
+        }
     }
 }

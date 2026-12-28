@@ -109,6 +109,7 @@ final class ObjectRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aWrongFormatOutputOrTimeZoneIsRefused(): void
     {
         $rule = new DateTimeConvertRule();
@@ -149,6 +150,7 @@ final class ObjectRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function enumConvertRefusesAClassThatIsNotAnEnum(): void
     {
         self::assertRefused(new EnumConvertRule(), ['enum_class' => stdClass::class], MapperCode::InvalidRuleParameter, 'must be the name of an enum.', value: Status::Active);
@@ -175,6 +177,7 @@ final class ObjectRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function nestedMapNeedsAPath(): void
     {
         self::assertRefused(new NestedMapRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "path".');

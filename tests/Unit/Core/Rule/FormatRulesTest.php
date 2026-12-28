@@ -13,6 +13,7 @@ use KaririCode\Mapper\Core\Rule\Format\SnakeToCamelRule;
 use KaririCode\Mapper\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: FormatRulesTest ────────────────────────────────────────────
@@ -71,6 +72,7 @@ final class FormatRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function prefixNeedsANonEmptyPrefix(): void
     {
         self::assertRefused(new PrefixRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "prefix".');

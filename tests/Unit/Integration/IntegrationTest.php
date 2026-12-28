@@ -23,6 +23,7 @@ use KaririCode\Mapper\Tests\Support\ReflectionInspector;
 use KaririCode\Mapper\Tests\Support\SignUp;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -70,6 +71,7 @@ final class IntegrationTest extends TestCase
 
     #[Test]
     #[DataProvider('notArrays')]
+    #[Group('fail-closed')]
     public function theArrayProcessorTakesArraysOnly(mixed $input, string $type): void
     {
         $this->expectException(UnsupportedInputException::class);
@@ -79,6 +81,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theObjectProcessorTakesObjectsOnly(): void
     {
         $processor = new ObjectMappingProcessor(new AttributeMapper(new MapperEngine(), new ReflectionInspector(), new ReflectionApplier()), new Account());
@@ -145,6 +148,7 @@ final class IntegrationTest extends TestCase
 
     #[Test]
     #[DataProvider('wrongBindings')]
+    #[Group('fail-closed')]
     public function aWrongBindingIsTheApplicationsMistake(string $id, mixed $service, string $requested): void
     {
         $container = new MemoryContainer();

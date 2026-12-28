@@ -32,6 +32,7 @@ use KaririCode\Mapper\Tests\Support\ReflectionInspector;
 use KaririCode\Mapper\Tests\Support\RejectedChange;
 use KaririCode\Mapper\Tests\Support\SignUp;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -317,6 +318,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aSourceDeclarationNamingAClosedPropertyIsRefused(): void
     {
         $target = new class {
@@ -342,6 +344,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function readonlyAndStaticPropertiesAreClosedToSourceDeclarations(): void
     {
         foreach ([new CustomerView(), new class {
@@ -363,6 +366,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function twoDeclarationsForOneTargetPropertyAreRefused(): void
     {
         $twoSources = new class {
@@ -403,6 +407,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function contradictoryOrEmptyArgumentsAreRefusedWithTheProperty(): void
     {
         $both = new class {
@@ -435,6 +440,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function twoClassesWithNothingInCommonAreRefused(): void
     {
         $this->expectException(InvalidAttributeException::class);
@@ -456,6 +462,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aValueThatDoesNotFitIsRefusedBeforeAnyCopy(): void
     {
         try {
@@ -474,6 +481,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aCopyTheApplierRefusesIsAMismatch(): void
     {
         $rejected = new RejectedChange('refused');
@@ -498,6 +506,7 @@ final class AttributeMapperTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function anExceptionFromASetHookReachesTheCaller(): void
     {
         $target = new class {
@@ -561,6 +570,44 @@ final class AttributeMapperTest extends TestCase
             #[Map(target: 'fullName')]
             public string $name;
         }, target: new Customer());
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function privateAndIgnoredPropertiesAreNeverReadNorWritten(): void
+    {
+        $source = new class {
+            public string $name = 'Ana';
+
+            public string $role = 'admin';
+
+            #[Map(ignore: true)]
+            public string $password = 's3cr3t';
+
+            private string $token = 's3cr3t';
+
+            public function token(): string
+            {
+                return $this->token;
+            }
+        };
+        $target = new class {
+            public string $name = '';
+
+            public string $password = 'kept';
+
+            public string $token = 'kept';
+
+            #[Map(ignore: true)]
+            public string $role = 'member';
+        };
+        $mapped = $this->mapper->map(source: $source, target: $target);
+        $copy = $mapped->object;
+
+        self::assertInstanceOf($target::class, $copy);
+        self::assertSame(['kept', 'kept', 'member'], [$copy->password, $copy->token, $copy->role]);
+        self::assertNotContains('s3cr3t', $mapped->result->source);
+        self::assertSame(['name'], $mapped->result->mappedFields());
     }
 
     /** The documented 128-character limit also applies to anonymous class paths. */

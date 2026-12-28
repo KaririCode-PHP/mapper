@@ -19,6 +19,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The tests that check a refusal form the group `fail-closed`, which
+  `composer security` now runs.
 - Adopt admitted DevKit 1.14.0 and the first-party E-099 cognitive complexity rule, verifying signed release provenance in CI.
 
 ### Documentation

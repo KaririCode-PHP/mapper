@@ -13,6 +13,7 @@ use KaririCode\Mapper\Core\Rule\Collection\MapEachRule;
 use KaririCode\Mapper\Tests\Support\Address;
 use KaririCode\Mapper\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: CollectionRulesTest ────────────────────────────────────────
@@ -41,6 +42,7 @@ final class CollectionRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function mapEachNeedsAField(): void
     {
         self::assertRefused(new MapEachRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "field".', value: []);
@@ -64,6 +66,7 @@ final class CollectionRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function flattenRefusesADepthBelowOne(): void
     {
         self::assertRefused(new FlattenCollectionRule(), ['depth' => 0], MapperCode::InvalidRuleParameter, 'must be an integer of 1 or more.', value: []);

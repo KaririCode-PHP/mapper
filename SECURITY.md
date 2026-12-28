@@ -67,11 +67,14 @@ Level 2 is the target. The controls above map to these tests:
 | Control | Test |
 |---|---|
 | Settable or declared target properties only, typed, into copies | `AttributeMapperTest` (`sourceDeclarationsAndConventionFillACopyOfTheTarget`, `aReadonlyTargetOpensItsDeclaredPropertiesOnly`, `aSourceDeclarationNamingAClosedPropertyIsRefused`, `readonlyAndStaticPropertiesAreClosedToSourceDeclarations`, `aValueThatDoesNotFitIsRefusedBeforeAnyCopy`), `PropertyTypeTest`, `PathsTest` (`onlyPropertiesClientCodeCouldAssignAreSettable`) |
-| Private state read only where declared | `AttributeMapperTest` (`publicStateIsReadThroughItsHooksAndNothingElseIsRead`, `anIgnoreAppliesOnTheSideItsDeclarationNames`), `PathsTest`, `ObjectRulesTest` (`nestedMapWalksArraysAndPublicProperties`) |
+| Private state read only where declared | `AttributeMapperTest` (`publicStateIsReadThroughItsHooksAndNothingElseIsRead`, `anIgnoreAppliesOnTheSideItsDeclarationNames`, `privateAndIgnoredPropertiesAreNeverReadNorWritten`), `PathsTest`, `ObjectRulesTest` (`nestedMapWalksArraysAndPublicProperties`) |
 | Unchanged when not convertible | `TypeRulesTest`, `ValueRulesTest`, `ObjectRulesTest`, `CollectionRulesTest` |
 | Messages without values | `ExceptionsTest` |
 | No static state | the conformance rule on static properties and variables |
 | No secrets committed | `kcode secret:scan` and its self-test |
+
+The tests that inject a fault or hostile input and expect a refusal form the
+group `fail-closed`: run them with `kcode test --group=fail-closed`.
 
 ## Supply Chain
 
@@ -83,7 +86,8 @@ Level 2 is the target. The controls above map to these tests:
   Composer home, with no path repository.
 - `composer security` validates the manifest and the lock, audits the
   runtime lock and the toolchain lock (`.kcode/composer.lock`) for
-  advisories, and scans the tree for secrets (`kcode secret:scan`).
+  advisories, scans the tree for secrets (`kcode secret:scan`) and runs the
+  fail-closed tests.
 - `composer sbom` writes a CycloneDX 1.5 document (`kcode sbom`); CI
   keeps it as a build artifact.
 - The toolchain is pinned in `devkit.php`; CI installs kcode 1.3.1 with
