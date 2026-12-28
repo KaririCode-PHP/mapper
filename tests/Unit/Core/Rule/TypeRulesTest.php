@@ -66,6 +66,15 @@ final class TypeRulesTest extends RuleTestCase
         self::assertMaps($expected, new CastIntRule(), $value);
     }
 
+    #[Test]
+    #[Group('fail-closed')]
+    public function textWithDigitsAFloatDropsIsLeftAsItIs(): void
+    {
+        foreach (['9007199254740993.0', '09007199254740993', '-9007199254740991.4', '1e-400'] as $text) {
+            self::assertMaps($text, new CastIntRule(), $text);
+        }
+    }
+
     /**
      * @return iterable<string, array{mixed, mixed, array<string, mixed>}>
      */

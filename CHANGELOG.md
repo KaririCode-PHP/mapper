@@ -13,6 +13,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - A NUL byte in a `timezone` parameter throws `InvalidRuleException` (MAP_3705), as any
   other unknown time zone does.
 
+### Fixed
+
+- `cast_int` leaves text unchanged when a float would drop some of its digits, such as
+  "9007199254740993.0", which used to become 9007199254740992. Plain integers were right.
+
 ### Dependencies
 
 - Accept published Exception 3.x alongside the existing 2.x range.

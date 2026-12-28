@@ -172,6 +172,14 @@ final class RuleContextTest extends TestCase
         yield 'an exponent string' => ['1e3', 1000.0, 1000];
         yield 'a negative zero' => [-0.0, -0.0, 0];
         yield 'a string past int' => ['9223372036854775808', 9.2233720368547758E18, null];
+        yield 'a padded exponent string' => [" 1.50E3\n", 1500.0, 1500];
+        yield 'a signed whole string' => ['-040.0', -40.0, -40];
+        yield 'a signed zero string' => ['-0.0', -0.0, 0];
+        yield 'an exact string past 2^53' => ['9007199254740992.0', 9007199254740992.0, 9_007_199_254_740_992];
+        yield 'a round string past 2^53' => ['1e17', 1.0E17, 100_000_000_000_000_000];
+        yield 'a digit a float cannot hold' => ['9007199254740993.0', 9007199254740992.0, null];
+        yield 'a fraction a float cannot hold' => ['9007199254740991.4', 9007199254740991.0, null];
+        yield 'a fraction too small for a float' => ['1e-400', 0.0, null];
         yield 'infinity' => [INF, null, null];
         yield 'a word' => ['x', null, null];
         yield 'a boolean' => [true, null, null];
