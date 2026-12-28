@@ -9,7 +9,6 @@ use DateTimeZone;
 use Exception;
 use KaririCode\Mapper\Contract\MappingContext;
 use KaririCode\Mapper\Exception\InvalidRuleException;
-use ValueError;
 
 // ── Core: DateValue ──────────────────────────────────────────────────
 // Parses dates strictly, and reads the time zone of a rule.
@@ -65,9 +64,14 @@ final class DateValue
         $timezone = RuleParameters::nonEmpty(context: $context, name: 'timezone', default: 'UTC');
 
         try {
-            return new DateTimeZone($timezone);
-        } catch (Exception|ValueError) {
-            throw InvalidRuleException::timezoneInvalid($context->targetField);
+            // PHP throws ValueError, not an Exception, for a NUL byte.
+            if (!str_contains($timezone, "\0")) {
+                return new DateTimeZone($timezone);
+            }
+        } catch (Exception) {
+            // A name DateTimeZone does not know fails like one with a NUL byte, below.
         }
+
+        throw InvalidRuleException::timezoneInvalid($context->targetField);
     }
 }
