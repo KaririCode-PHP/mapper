@@ -429,7 +429,7 @@ by version and SHA-256, then run:
 composer install     # the runtime dependencies, from composer.lock
 kcode init           # the toolchain pinned in devkit.php, into .kcode/
 composer check       # style, PHPStan, Psalm, complexity, the three suites, mutation
-composer security    # validate, audit of both locks, secret scan
+composer security    # validate, audit of both locks, secret scan, fail-closed tests
 composer perf-cachegrind  # the instructions of a mapping, where Valgrind is installed (ADR-008)
 composer sbom        # CycloneDX 1.5 to sbom.cdx.json
 ```
@@ -447,8 +447,8 @@ in [docs/adr](docs/adr), the specification in [docs/spec](docs/spec).
 
 ## Documentation
 
-- [SPEC-001: KaririCode\Mapper 3.1 — The Engine](docs/spec/SPEC-001-mapping-engine.md)
-- [SPEC-002: KaririCode\Mapper 3.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [SPEC-001: KaririCode\Mapper 4.x — The Engine](docs/spec/SPEC-001-mapping-engine.md)
+- [SPEC-002: KaririCode\Mapper 4.x — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
 - [Architecture decision records](docs/adr) (8)
 - [QD-V480-COMPLIANCE: kariricode/mapper](docs/quality/QD-V480-COMPLIANCE.md)
 - [QD-V460-COMPLIANCE: kariricode/mapper](docs/quality/QD-V460-COMPLIANCE.md)
