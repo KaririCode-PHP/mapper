@@ -6,6 +6,50 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-28
+
+### Security
+
+- `datetime_convert` leaves text with a NUL byte (`\u0000` in JSON) unchanged. PHP's
+  `ValueError` used to reach the caller and end the request.
+- A NUL byte in a `timezone` parameter throws `InvalidRuleException` (MAP_3705), as any
+  other unknown time zone does.
+
+### Fixed
+
+- `cast_int` leaves text unchanged when a float would drop some of its digits, such as
+  "9007199254740993.0", which used to become 9007199254740992. Plain integers were right.
+
+### Changed
+
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends.
+  Exception 3.0 changes no class, family, code or message of the exceptions of this package. Only code that
+  uses `InvalidCodeBlockException`, `InvalidErrorCodeTableException` or `InvalidFailureException` of
+  `kariricode/exception` may have to change: 3.0 replaces the last two by six classes, and every one is
+  built by a named constructor. See its
+  [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
+- The tests that check a refusal form the group `fail-closed`, which
+  `composer security` now runs.
+- The development tools measure cognitive complexity with DevKit's own rule, in place of
+  an abandoned extension. Applications are not affected.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
+
+### Documentation
+
+- The README now opens with what the library is for, its use cases and its
+  feature families (Specification 4.11.0 §17.2, E-101). *Limits* also covers
+  nested objects, lists of records, unconverted values in arrays and misspelled
+  parameter names.
+
+## [4.2.1] - 2026-12-20
+
+### Documentation
+
+- Route private vulnerability reports to security@kariricode.org and clarify the
+  support boundaries in `SECURITY.md`. No runtime changes.
+
 ## [4.2.0] - 2026-12-18
 
 ### Added

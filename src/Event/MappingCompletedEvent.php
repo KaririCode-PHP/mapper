@@ -24,11 +24,21 @@ use KaririCode\Mapper\Core\Result\MappingResult;
  *
  * Example:
  *
- *     $observer = static function (object $event) use ($metrics): void {
- *         if ($event instanceof MappingCompletedEvent) {
- *             $metrics->observe('mapping_ms', $event->durationMs);
- *         }
- *     };
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Event\MappingCompletedEvent;
+ *
+ * $fields = 0;
+ * $engine = new MapperEngine(observer: static function (object $event) use (&$fields): void {
+ *     if ($event instanceof MappingCompletedEvent) {
+ *         $fields = count($event->result->mapped);   // count, do not log the values
+ *     }
+ * });
+ *
+ * $engine->map(['sku' => 'A-1', 'quantity' => 2], ['sku' => 'sku', 'quantity' => 'quantity']);
+ *
+ * assert($fields === 2);
+ * ```
  *
  * References: ADR-006; ARFA 1.3 P5.
  *

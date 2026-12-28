@@ -26,7 +26,19 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     throw InvalidRuleException::unknownAlias('cast_itn');
+ * ```php
+ * use KaririCode\Mapper\Core\InMemoryRuleRegistry;
+ * use KaririCode\Mapper\Exception\InvalidRuleException;
+ *
+ * try {
+ *     InMemoryRuleRegistry::withDefaults()->resolve('cast_itn');
+ * } catch (InvalidRuleException $e) {
+ *     $alias = $e->alias;
+ * }
+ *
+ * assert(isset($alias));
+ * assert($alias === 'cast_itn');
+ * ```
  *
  * References: ADR-004; SPEC-001 §11.
  *

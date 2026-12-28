@@ -12,6 +12,7 @@ use KaririCode\Mapper\Tests\Support\Profile;
 use KaririCode\Mapper\Tests\Support\Visibility;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -95,5 +96,15 @@ final class PathsTest extends TestCase
     public function onlyPropertiesClientCodeCouldAssignAreSettable(string $class, string $property, bool $settable): void
     {
         self::assertSame($settable, PublicProperty::settable(new ReflectionProperty($class, $property)));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function pathsNeverReachWhatClientCodeCannotRead(): void
+    {
+        foreach (['token', 'note', 'pending', 'alias', 'kind'] as $closed) {
+            self::assertSame([false, null], SourcePath::find(new Profile(), $closed), $closed);
+            self::assertSame([false, null], PublicProperty::read(new Profile(), $closed), $closed);
+        }
     }
 }

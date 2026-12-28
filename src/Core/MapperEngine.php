@@ -46,16 +46,20 @@ use KaririCode\Mapper\Core\Result\MappingResult;
  *
  * Example:
  *
- *     $engine = new MapperEngine();
- *     $result = $engine->map(
- *         ['first' => 'Walmir', 'last' => 'Silva', 'age' => '30', 'address' => ['city' => 'Crato']],
- *         [
- *             'fullName' => ['source' => 'first', 'rules' => [['concat', ['fields' => ['last']]]]],
- *             'age' => ['rules' => ['cast_int']],
- *             'city' => 'address.city',
- *         ],
- *     );
- *     $result->mapped; // ['fullName' => 'Walmir Silva', 'age' => 30, 'city' => 'Crato']
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $result = new MapperEngine()->map(
+ *     ['first' => 'Ana', 'last' => 'Souza', 'age' => '30', 'address' => ['city' => 'Crato']],
+ *     [
+ *         'fullName' => ['source' => 'first', 'rules' => [['concat', ['fields' => ['last']]]]],
+ *         'age' => ['rules' => ['cast_int']],
+ *         'city' => 'address.city',
+ *     ],
+ * );
+ *
+ * assert($result->mapped === ['fullName' => 'Ana Souza', 'age' => 30, 'city' => 'Crato']);
+ * ```
  *
  * References: ADR-001; ADR-002; ADR-006; SPEC-001.
  *

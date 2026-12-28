@@ -1,7 +1,7 @@
-# SPEC-001: KaririCode\Mapper 3.1 — The Engine
+# SPEC-001: KaririCode\Mapper 4.x — The Engine
 
-- **Version:** 3.1.0
-- **Standards:** KaririCode Specification V4.3.3; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
+- **Version:** 4.x
+- **Standards:** KaririCode Specification 4.11.0; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Error code block:** MAP 3700–3799 (ADR-004)
 
 ## 1. Purpose

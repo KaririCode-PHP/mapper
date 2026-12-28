@@ -28,9 +28,19 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     $context = new RuleContext(sourceData: ['first' => 'Walmir', 'last' => 'Silva'], sourceField: 'first', targetField: 'fullName');
- *     $context->sourceValue('last');                                   // 'Silva'
- *     $context->withParameters(['separator' => ', '])->stringParameter('separator'); // ', '
+ * ```php
+ * use KaririCode\Mapper\Core\RuleContext;
+ *
+ * $context = new RuleContext(
+ *     sourceData: ['first' => 'Ana', 'last' => 'Souza'],
+ *     sourceField: 'first',
+ *     targetField: 'fullName',
+ * );
+ * $withSeparator = $context->withParameters(['separator' => ', ']);
+ *
+ * assert($context->sourceValue('last') === 'Souza');
+ * assert($withSeparator->stringParameter('separator') === ', ');
+ * ```
  *
  * References: ADR-001; SPEC-001 §4.
  *

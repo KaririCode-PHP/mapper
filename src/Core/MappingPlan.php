@@ -39,8 +39,27 @@ use ReflectionProperty;
  *
  * Example:
  *
- *     [$data, $fieldMaps] = MappingPlan::build(source: $signUp, from: $from, target: $customer, to: $to);
- *     $engine->map($data, $fieldMaps);
+ * ```php
+ * use KaririCode\Mapper\Core\MapDeclarations;
+ * use KaririCode\Mapper\Core\MappingPlan;
+ *
+ * $signUp = new class {
+ *     public string $email = 'ana@example.com';
+ * };
+ * $customer = new class {
+ *     public string $email = '';
+ * };
+ *
+ * [$data, $fieldMaps] = MappingPlan::build(
+ *     source: $signUp,
+ *     from: MapDeclarations::of($signUp),
+ *     target: $customer,
+ *     to: MapDeclarations::of($customer),
+ * );
+ *
+ * assert($data === ['email' => 'ana@example.com']);
+ * assert($fieldMaps['email']['source'] === 'email');
+ * ```
  *
  * References: ADR-003; SPEC-001 §7.
  *

@@ -2,7 +2,7 @@
 
 ## Architecture
 
-```
+```text
 array of fields + field map ────────────► MapperEngine::map(data, fieldMaps)
                                              │  every target, definition and alias checked first (InvalidMappingException, InvalidRuleException)
 source object + target instance             │  MappingStartedEvent ─► observer
@@ -23,7 +23,7 @@ kariricode/contract container ─► MapperServiceProvider: registry, engine, At
 
 | Document | Subject |
 |---|---|
-| [ADR-001](adr/ADR-001-rules-registry-and-checked-field-maps.md) | Rules behind a registry; field maps and parameters checked before the data |
+| [ADR-001](adr/ADR-001-rules-registry-and-checked-field-maps.md) | Rules behind a registry; targets, definitions and aliases checked before the data, parameter values when the rule runs |
 | [ADR-002](adr/ADR-002-one-pipeline-per-field.md) | One pipeline per field: missing, null and defaults; the record of mappings |
 | [ADR-003](adr/ADR-003-map-declarations-through-the-inspection-ports.md) | `#[Map]` on either side, convention for public properties, type-checked copies |
 | [ADR-004](adr/ADR-004-error-codes-and-families.md) | Error codes MAP 3700–3799 on the exception families |
@@ -33,5 +33,7 @@ kariricode/contract container ─► MapperServiceProvider: registry, engine, At
 | [ADR-008](adr/ADR-008-specification-4.8.1-failures-and-a-map-lane.md) | Specification 4.8.1: one rule per named constructor, typed failure data, a map lane |
 | [SPEC-001](spec/SPEC-001-mapping-engine.md) | The engine: field maps, rules, context, registry, results, objects, events, integrations |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 17 rules |
-| [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 4.1.0 against Specification 4.8.1 |
+| [QD-V4110-COMPLIANCE](quality/QD-V4110-COMPLIANCE.md) | Gate results of 4.3.0 against Specification 4.11.0 |
+| [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 4.2.0 against Specification 4.8.1 |
+| [QD-V460-COMPLIANCE](quality/QD-V460-COMPLIANCE.md) | Measured gate results of 4.0.0 against Specification 4.6 |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |

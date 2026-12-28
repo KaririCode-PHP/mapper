@@ -36,10 +36,20 @@ use ReflectionClass;
  *
  * Example:
  *
- *     $from = new MapDeclarations(SignUp::class);
- *     $inspector->inspect(object: $signUp, attributeClass: Map::class, handler: $from);
- *     $to = MapDeclarations::of(new Customer());
- *     $from->declarations(incoming: false); // ['name' => [#[Map(target: 'fullName')]]]
+ * ```php
+ * use KaririCode\Mapper\Attribute\Map;
+ * use KaririCode\Mapper\Core\MapDeclarations;
+ *
+ * $signUp = new class {
+ *     #[Map(target: 'fullName')]
+ *     public string $name;
+ * };
+ *
+ * $declarations = MapDeclarations::of($signUp);
+ *
+ * assert($declarations->declarations(incoming: false)['name'][0]->target === 'fullName');
+ * assert($declarations->declarations(incoming: true) === []);
+ * ```
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
  *

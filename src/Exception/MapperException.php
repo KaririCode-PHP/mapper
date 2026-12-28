@@ -24,11 +24,20 @@ use Throwable;
  *
  * Example:
  *
- *     try {
- *         $mapper->map($request, new Customer());
- *     } catch (MapperException $e) {
- *         $code = $e->errorCode; // a MapperCode case
- *     }
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Exception\MapperCode;
+ * use KaririCode\Mapper\Exception\MapperException;
+ *
+ * try {
+ *     new MapperEngine()->map([], ['total' => ['rules' => ['unknown']]]);
+ * } catch (MapperException $e) {
+ *     $code = $e->errorCode;   // one catch covers every exception of the package
+ * }
+ *
+ * assert(isset($code));
+ * assert($code === MapperCode::UnknownRuleAlias);
+ * ```
  *
  * References: ADR-004.
  *

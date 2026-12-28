@@ -26,8 +26,23 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     $depth = RuleParameters::atLeast(context: $context, name: 'depth', default: 1, minimum: 1);
- *     $fields = RuleParameters::names($context, 'fields');
+ * ```php
+ * use KaririCode\Mapper\Core\RuleContext;
+ * use KaririCode\Mapper\Core\RuleParameters;
+ * use KaririCode\Mapper\Exception\InvalidRuleException;
+ * use KaririCode\Mapper\Exception\MapperCode;
+ *
+ * $context = new RuleContext(targetField: 'tags', parameters: ['depth' => 0]);
+ *
+ * try {
+ *     RuleParameters::atLeast($context, 'depth', default: 1, minimum: 1);
+ * } catch (InvalidRuleException $e) {
+ *     $refused = $e->errorCode;
+ * }
+ *
+ * assert(isset($refused));
+ * assert($refused === MapperCode::InvalidRuleParameter);
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *

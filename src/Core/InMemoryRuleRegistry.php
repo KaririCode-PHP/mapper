@@ -42,8 +42,17 @@ use KaririCode\Mapper\Core\Rule\Value\SplitRule;
  *
  * Example:
  *
- *     $registry = InMemoryRuleRegistry::withDefaults();
- *     $registry->register('cents', new CentsRule());
+ * ```php
+ * use KaririCode\Mapper\Core\InMemoryRuleRegistry;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $registry = InMemoryRuleRegistry::withDefaults();
+ * $registry->register('to_int', $registry->resolve('cast_int'));
+ *
+ * $result = new MapperEngine($registry)->map(['quantity' => '3'], ['quantity' => ['rules' => ['to_int']]]);
+ *
+ * assert($result->get('quantity') === 3);
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *

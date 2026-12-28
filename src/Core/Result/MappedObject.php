@@ -23,9 +23,42 @@ namespace KaririCode\Mapper\Core\Result;
  *
  * Example:
  *
- *     $mapped = $mapper->map(source: $request, target: new Customer());
- *     $customer = $mapped->object;                // a new Customer
- *     $mapped->result->mappedFields();            // ['fullName', 'age']
+ * ```php
+ * use KaririCode\Contract\Inspection\PropertyAttributeHandler;
+ * use KaririCode\Contract\Inspection\PropertyChangeApplier;
+ * use KaririCode\Contract\Inspection\PropertyInspector;
+ * use KaririCode\Mapper\Core\AttributeMapper;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $inspector = new class implements PropertyInspector {
+ *     // the source below declares no #[Map], so there is nothing to report
+ *     public function inspect(object $object, string $attributeClass, PropertyAttributeHandler $handler): void {}
+ * };
+ *
+ * $applier = new class implements PropertyChangeApplier {
+ *     public function applyChanges(object $object, array $changes): object
+ *     {
+ *         $copy = clone $object;
+ *         foreach ($changes as $property => $value) {
+ *             $copy->$property = $value;
+ *         }
+ *
+ *         return $copy;
+ *     }
+ * };
+ *
+ * $request = new class {
+ *     public string $email = 'ana@example.com';
+ * };
+ * $customer = new class {
+ *     public string $email = '';
+ * };
+ *
+ * $mapped = new AttributeMapper(new MapperEngine(), $inspector, $applier)->map($request, $customer);
+ *
+ * assert($mapped->object->email === 'ana@example.com');
+ * assert($mapped->result->mappedFields() === ['email']);
+ * ```
  *
  * References: ADR-003.
  *

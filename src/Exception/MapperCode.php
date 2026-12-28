@@ -29,7 +29,14 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     $error->errorCode === MapperCode::UnknownRuleAlias; // [MAP_3702]
+ * ```php
+ * use KaririCode\Mapper\Exception\MapperCode;
+ *
+ * $code = MapperCode::UnknownRuleAlias;
+ *
+ * assert($code->value === 3702);
+ * assert(MapperCode::prefix() === 'MAP');
+ * ```
  *
  * References: ADR-004; kariricode/exception CODE-BLOCKS.md.
  *

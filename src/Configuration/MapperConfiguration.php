@@ -9,6 +9,8 @@ namespace KaririCode\Mapper\Configuration;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
+ * Sets whether a mapping keeps a record of its changes, and whether a null
+ * of the source may replace a value the target has.
  * trackMappings turns the record of mappings on (the default) or off;
  * without it the result still holds the source and the mapped fields,
  * only the list of FieldMapping entries stays empty, which saves memory
@@ -25,7 +27,16 @@ namespace KaririCode\Mapper\Configuration;
  *
  * Example:
  *
- *     new MapperEngine(configuration: new MapperConfiguration(allowNullOverwrite: true));
+ * ```php
+ * use KaririCode\Mapper\Configuration\MapperConfiguration;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $engine = new MapperEngine(configuration: new MapperConfiguration(allowNullOverwrite: true));
+ *
+ * $result = $engine->map(['coupon' => null], ['coupon' => 'coupon']);
+ *
+ * assert($result->mapped === ['coupon' => null]);   // by default the field is left out
+ * ```
  *
  * References: ADR-002; SPEC-001 §8.
  *

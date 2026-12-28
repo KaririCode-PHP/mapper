@@ -27,7 +27,26 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     throw InvalidAttributeException::nothingToMap(source: SignUp::class, target: Customer::class);
+ * ```php
+ * use KaririCode\Mapper\Attribute\Map;
+ * use KaririCode\Mapper\Core\MapDeclarations;
+ * use KaririCode\Mapper\Exception\InvalidAttributeException;
+ * use KaririCode\Mapper\Exception\MapperCode;
+ *
+ * $broken = new class {
+ *     #[Map(source: 'name', target: 'fullName')]
+ *     public string $name;
+ * };
+ *
+ * try {
+ *     MapDeclarations::of($broken);
+ * } catch (InvalidAttributeException $e) {
+ *     $refused = $e->errorCode;
+ * }
+ *
+ * assert(isset($refused));
+ * assert($refused === MapperCode::InvalidAttribute);
+ * ```
  *
  * References: ADR-003; ADR-004.
  *

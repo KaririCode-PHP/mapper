@@ -27,7 +27,47 @@ use Throwable;
  *
  * Example:
  *
- *     throw PropertyMismatchException::doesNotFit(property: Customer::class . '::$age', type: 'string');
+ * ```php
+ * use KaririCode\Contract\Inspection\PropertyAttributeHandler;
+ * use KaririCode\Contract\Inspection\PropertyChangeApplier;
+ * use KaririCode\Contract\Inspection\PropertyInspector;
+ * use KaririCode\Mapper\Core\AttributeMapper;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Exception\PropertyMismatchException;
+ *
+ * $inspector = new class implements PropertyInspector {
+ *     // the source below declares no #[Map], so there is nothing to report
+ *     public function inspect(object $object, string $attributeClass, PropertyAttributeHandler $handler): void {}
+ * };
+ *
+ * $applier = new class implements PropertyChangeApplier {
+ *     public function applyChanges(object $object, array $changes): object
+ *     {
+ *         $copy = clone $object;
+ *         foreach ($changes as $property => $value) {
+ *             $copy->$property = $value;
+ *         }
+ *
+ *         return $copy;
+ *     }
+ * };
+ *
+ * $request = new class {
+ *     public string $age = '30';
+ * };
+ * $customer = new class {
+ *     public int $age = 0;
+ * };
+ *
+ * try {
+ *     new AttributeMapper(new MapperEngine(), $inspector, $applier)->map($request, $customer);
+ * } catch (PropertyMismatchException $e) {
+ *     $type = $e->givenType;   // declare the cast_int rule to convert it
+ * }
+ *
+ * assert(isset($type));
+ * assert($type === 'string');
+ * ```
  *
  * References: ADR-003; ADR-004.
  *

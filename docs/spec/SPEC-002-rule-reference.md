@@ -1,6 +1,6 @@
-# SPEC-002: KaririCode\Mapper 3.1 — Rule Reference
+# SPEC-002: KaririCode\Mapper 4.x — Rule Reference
 
-- **Version:** 3.1.0
+- **Version:** 4.x
 - **Rules:** 17, all registered by `InMemoryRuleRegistry::withDefaults()`
 
 Every rule reads its parameters before the value, through the typed
@@ -22,8 +22,9 @@ as it is (`===`). A missing source field reaches the rules as null.
 inside the int range, and a numeric string (`is_numeric()`, so
 surrounding whitespace and exponents) whose number is such a whole
 number, become that int (`"3e1"` is 30, `"2.0"` is 2). Fractions,
-strings and floats past the int range, booleans, null and other values
-are unchanged.
+strings and floats past the int range, text with digits that a float
+drops (`"9007199254740993.0"`), booleans, null and other values are
+unchanged.
 
 **`cast_float`**. A finite float, an int of magnitude up to 2^53, and a
 numeric string whose number is finite become a float; with `precision`,
@@ -78,8 +79,8 @@ first of `fallback_fields` that exists and is not null, or null.
 `timezone` first when that parameter is set, becomes its text in
 `format` (`auto`, `string`) or a `DateTimeImmutable` (`object`). A
 string (`auto`, `object`) is parsed with `'!' . format` in `timezone`
-when it names no offset; any parser warning or error leaves it
-unchanged; with `string` it is unchanged. An int is the Unix timestamp
+when it names no offset; a NUL byte and any parser warning or error leave
+it unchanged; with `string` it is unchanged. An int is the Unix timestamp
 of an instant in `timezone`: a `DateTimeImmutable` (`auto`, `object`) or
 its text (`string`). Other values are unchanged.
 

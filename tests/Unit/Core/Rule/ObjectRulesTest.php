@@ -22,6 +22,7 @@ use KaririCode\Mapper\Tests\Support\Status;
 use KaririCode\Mapper\Tests\Support\Suit;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use stdClass;
 
@@ -108,6 +109,7 @@ final class ObjectRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aWrongFormatOutputOrTimeZoneIsRefused(): void
     {
         $rule = new DateTimeConvertRule();
@@ -148,6 +150,7 @@ final class ObjectRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function enumConvertRefusesAClassThatIsNotAnEnum(): void
     {
         self::assertRefused(new EnumConvertRule(), ['enum_class' => stdClass::class], MapperCode::InvalidRuleParameter, 'must be the name of an enum.', value: Status::Active);
@@ -174,9 +177,19 @@ final class ObjectRulesTest extends RuleTestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function nestedMapNeedsAPath(): void
     {
         self::assertRefused(new NestedMapRule(), [], MapperCode::MissingRuleParameter, 'needs the parameter "path".');
         self::assertRefused(new NestedMapRule(), ['path' => ''], MapperCode::InvalidRuleParameter, 'must be a non-empty string, an empty string given.');
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aDateWithANulByteIsLeftAsItIs(): void
+    {
+        foreach (["\0", "28/11/2026\0", "\x0028/11/2026"] as $hostile) {
+            self::assertMaps($hostile, new DateTimeConvertRule(), $hostile, ['format' => 'd/m/Y']);
+        }
     }
 }

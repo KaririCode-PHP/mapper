@@ -3,11 +3,11 @@
     "php_version": "8.4.28",
     "lanes": {
         "mapper-map/jit": {
-            "instructions": 86154424,
+            "instructions": 86712422,
             "ratio": null
         },
         "mapper-map/opcache": {
-            "instructions": 107081092,
+            "instructions": 108680092,
             "ratio": null
         }
     }

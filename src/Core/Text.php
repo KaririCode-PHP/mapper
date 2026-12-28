@@ -27,8 +27,13 @@ use Stringable;
  *
  * Example:
  *
- *     Text::of(19.9); // '19.9'
- *     Text::of([1]);  // null
+ * ```php
+ * use KaririCode\Mapper\Core\Text;
+ *
+ * assert(Text::of(19.9) === '19.9');
+ * assert(Text::of(1.0) === '1.0');
+ * assert(Text::of(true) === null);
+ * ```
  *
  * References: PHP manual, var_export() and serialize_precision; SPEC-002.
  *

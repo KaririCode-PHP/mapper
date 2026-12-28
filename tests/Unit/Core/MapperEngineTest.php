@@ -20,6 +20,7 @@ use KaririCode\Mapper\Core\Rule\Type\CastIntRule;
 use KaririCode\Mapper\Tests\Support\Address;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -261,6 +262,7 @@ final class MapperEngineTest extends TestCase
      */
     #[Test]
     #[DataProvider('malformedFieldMaps')]
+    #[Group('fail-closed')]
     public function everyDefinitionIsCheckedBeforeTheDataIsRead(array $fieldMaps, MapperCode $code, string $message): void
     {
         $events = 0;
@@ -281,10 +283,24 @@ final class MapperEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aMalformedFieldMapIsRefusedWhateverTheData(): void
     {
         $this->expectException(InvalidRuleException::class);
 
         (new MapperEngine())->map([], ['absent' => ['rules' => ['unknown']]]);
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aRefusalNeverRepeatsTheValue(): void
+    {
+        try {
+            (new MapperEngine())->map(['password' => 's3cr3t'], ['password' => ['rules' => ['prefix']]]);
+            self::fail('The misconfiguration was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertStringContainsString('password', $exception->getMessage());
+            self::assertStringNotContainsString('s3cr3t', $exception->getMessage());
+        }
     }
 }

@@ -28,18 +28,27 @@ namespace KaririCode\Mapper\Contract;
  *
  * Example:
  *
- *     final readonly class CentsRule implements MappingRule
- *     {
- *         public function map(mixed $value, MappingContext $context): mixed
- *         {
- *             return is_int($value) ? sprintf('%d.%02d', intdiv($value, 100), abs($value % 100)) : $value;
- *         }
+ * ```php
+ * use KaririCode\Mapper\Contract\MappingContext;
+ * use KaririCode\Mapper\Contract\MappingRule;
+ * use KaririCode\Mapper\Core\MapperEngine;
  *
- *         public function name(): string
- *         {
- *             return 'custom.cents';
- *         }
+ * $cents = new class implements MappingRule {
+ *     public function map(mixed $value, MappingContext $context): mixed
+ *     {
+ *         return is_int($value) ? sprintf('%d.%02d', intdiv($value, 100), $value % 100) : $value;
  *     }
+ *
+ *     public function name(): string
+ *     {
+ *         return 'custom.cents';
+ *     }
+ * };
+ *
+ * $result = new MapperEngine()->map(['total' => 1990], ['total' => ['rules' => [$cents]]]);
+ *
+ * assert($result->get('total') === '19.90');
+ * ```
  *
  * References: ADR-001; ADR-002; SPEC-001 §3.
  *

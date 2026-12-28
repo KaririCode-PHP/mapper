@@ -23,7 +23,7 @@ use ReflectionProperty;
  * declarations and same-name convention, maps the fields with the engine
  * and writes the mapped values into a copy of the target through a
  * PropertyChangeApplier, so readonly targets work and the target passed
- * in stays as it was (kariricode/property-inspector 3 implements both
+ * in stays as it was (kariricode/property-inspector implements both
  * ports). Private state is read only where a source declaration opts it
  * in, and written only where a target declaration does.
  *
@@ -43,8 +43,51 @@ use ReflectionProperty;
  *
  * Example:
  *
- *     $mapper = new AttributeMapper(new MapperEngine(), new ReflectionPropertyInspector(), new ReflectionChangeApplier());
- *     $customer = $mapper->map(source: $signUp, target: new Customer())->object;
+ * ```php
+ * use KaririCode\Contract\Inspection\PropertyAttributeHandler;
+ * use KaririCode\Contract\Inspection\PropertyChangeApplier;
+ * use KaririCode\Contract\Inspection\PropertyInspector;
+ * use KaririCode\Mapper\Attribute\Map;
+ * use KaririCode\Mapper\Core\AttributeMapper;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $inspector = new class implements PropertyInspector {
+ *     public function inspect(object $object, string $attributeClass, PropertyAttributeHandler $handler): void
+ *     {
+ *         foreach (new ReflectionObject($object)->getProperties() as $property) {
+ *             foreach ($property->getAttributes($attributeClass) as $attribute) {
+ *                 $value = $property->getValue($object);
+ *                 $handler->handleAttribute($property->getName(), $attribute->newInstance(), $value);
+ *             }
+ *         }
+ *     }
+ * };
+ *
+ * $applier = new class implements PropertyChangeApplier {
+ *     public function applyChanges(object $object, array $changes): object
+ *     {
+ *         $copy = clone $object;
+ *         foreach ($changes as $property => $value) {
+ *             $copy->$property = $value;
+ *         }
+ *
+ *         return $copy;
+ *     }
+ * };
+ *
+ * $signUp = new class {
+ *     #[Map(target: 'fullName')]
+ *     public string $name = 'Ana Souza';
+ * };
+ * $customer = new class {
+ *     public string $fullName = '';
+ * };
+ *
+ * $mapper = new AttributeMapper(new MapperEngine(), $inspector, $applier);
+ * $mapped = $mapper->map(source: $signUp, target: $customer);
+ *
+ * assert($mapped->object->fullName === 'Ana Souza' && $customer->fullName === '');
+ * ```
  *
  * References: kariricode/property-inspector ADR-006 and ADR-008; ADR-003.
  *

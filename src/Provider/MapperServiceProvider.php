@@ -36,8 +36,43 @@ use KaririCode\Mapper\Exception\ConfigurationException;
  *
  * Example:
  *
- *     (new MapperServiceProvider())->register($container);
- *     $mapper = $container->get(AttributeMapper::class);
+ * ```php
+ * use KaririCode\Contract\DI\BindableContainer;
+ * use KaririCode\Mapper\Core\AttributeMapper;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Provider\MapperServiceProvider;
+ *
+ * $container = new class implements BindableContainer {
+ *     private array $entries = [];
+ *
+ *     public function get(string $id): mixed
+ *     {
+ *         $entry = $this->entries[$id];
+ *
+ *         return $entry instanceof Closure ? $entry() : $entry;
+ *     }
+ *
+ *     public function has(string $id): bool
+ *     {
+ *         return isset($this->entries[$id]);
+ *     }
+ *
+ *     public function bind(string $abstract, callable|string|null $concrete, bool $singleton = false): void
+ *     {
+ *         $this->entries[$abstract] = $concrete;   // builds anew each time, unlike a real container
+ *     }
+ *
+ *     public function instance(string $abstract, mixed $value): void
+ *     {
+ *         $this->entries[$abstract] = $value;
+ *     }
+ * };
+ *
+ * new MapperServiceProvider()->register($container);
+ *
+ * assert($container->has(AttributeMapper::class));
+ * assert($container->get(MapperEngine::class)->registry->has('cast_int'));
+ * ```
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
  *

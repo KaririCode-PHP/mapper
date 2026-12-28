@@ -23,10 +23,15 @@ namespace KaririCode\Mapper\Core\Result;
  *
  * Example:
  *
- *     $mapping->sourceField; // 'age'
- *     $mapping->targetField; // 'age'
- *     $mapping->ruleName;    // 'type.cast_int'
- *     $mapping->after;       // 30
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $result = new MapperEngine()->map(['age' => '30'], ['age' => ['rules' => ['cast_int']]]);
+ * $change = $result->mappingsFor('age')[0];
+ *
+ * assert($change->ruleName === 'type.cast_int');
+ * assert($change->before === '30' && $change->after === 30);
+ * ```
  *
  * References: ADR-002; SPEC-001 §6.
  *

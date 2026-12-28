@@ -31,7 +31,7 @@
         "php": "^8.4",
         "ext-mbstring": "*",
         "kariricode/contract": "^2.12",
-        "kariricode/exception": "^2.0.3"
+        "kariricode/exception": "^3.0"
     },
     "suggest": {
         "kariricode/property-inspector": "Implements the kariricode/contract PropertyInspector and PropertyChangeApplier that AttributeMapper reads #[Map] declarations and writes copies of the target with (^4.0)"
@@ -64,7 +64,8 @@
             "@composer audit --locked",
             "@composer audit --locked --working-dir=.kcode",
             "kcode secret:scan",
-            "kcode secret:scan --self-test"
+            "kcode secret:scan --self-test",
+            "kcode test --group=fail-closed"
         ],
         "sbom": "kcode sbom sbom.cdx.json",
         "cs-check": "kcode cs:fix --check",
@@ -94,7 +95,7 @@
                 "version": "5.0",
                 "level": 2
             },
-            "spec": "4.8.1",
+            "spec": "4.11.0",
             "error-code-range": "MAP 3700–3799",
             "providers": [
                 "KaririCode\\Mapper\\Provider\\MapperServiceProvider"

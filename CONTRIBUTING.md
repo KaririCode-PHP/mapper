@@ -1,15 +1,15 @@
 # Contributing to KaririCode Mapper
 
 Part of the KaririCode Framework. Contributions follow **ARFA 1.3 (Level 1)**
-and the **KaririCode Specification V4.3.3**. A pull request is mergeable only
+and the **KaririCode Specification V4.11.0**. A pull request is mergeable only
 when `composer check` passes.
 
 ## Requirements
 
 - PHP 8.4+ with the mbstring extension, and Composer 2
-- [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`)
-  1.3.1, checked against its published SHA-256; pcov or Xdebug for mutation
-  testing
+- [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`):
+  install once the release that `.github/workflows/ci.yml` pins by version and
+  SHA-256; pcov or Xdebug for mutation testing
 
 There is no `require-dev`, Docker or Makefile: kcode installs the
 toolchain pinned in `devkit.php` into `.kcode/` and runs it with the
@@ -21,7 +21,7 @@ cd mapper
 composer install     # the runtime dependencies, from composer.lock
 kcode init           # the toolchain pinned in devkit.php, into .kcode/
 composer check       # cs-check, phpstan, psalm, complexity, the three suites, mutation
-composer security    # validate, audit of both locks, secret scan
+composer security    # validate, audit of both locks, secret scan, fail-closed tests
 ```
 
 ## Quality Gates
@@ -36,6 +36,7 @@ composer security    # validate, audit of both locks, secret scan
 | Complexity (§13) | `composer complexity` (`kcode complexity`) | cyclomatic ≤ 10, nesting ≤ 3, parameters ≤ 4; `tools/complexity-baseline.json` may only shrink |
 | Mutation testing | `composer mutation` | MSI ≥ 80 and covered MSI ≥ 80 |
 | Security | `composer security` (`kcode secret:scan`) | valid manifest and lock, no advisories in either lock, no secrets |
+| Fail-closed tests: a fault or hostile input must be refused | `kcode test --group=fail-closed` (also in `composer security`) | OK, at least one test |
 | SBOM | `composer sbom` (`kcode sbom`) | CycloneDX 1.5 written to `sbom.cdx.json` |
 
 A surviving mutant is either killed with a test or documented as equivalent
@@ -64,7 +65,7 @@ in the QD-V433 record.
 8. Every exception carries a code from block 3700–3799 and implements
    `Exception\MapperException` (ADR-004); `src` throws no SPL exception,
    and messages never quote values.
-9. Calls with three or more arguments name them (Spec V4.3.3 §30).
+9. Calls with three or more arguments name them (Spec V4.11.0 §30).
 10. A new built-in rule gets a class in `Core/Rule/`, an alias in
     `InMemoryRuleRegistry::withDefaults()`, a row in SPEC-002 and tests of
     what it converts, what it leaves unchanged and each parameter.
@@ -72,7 +73,7 @@ in the QD-V433 record.
 ### Documentation
 
 - Every type has a docblock with its role, preconditions, thread safety,
-  side effects, an example and references (Spec V4.3.3 §17).
+  side effects, an example and references (Spec V4.11.0 §17).
 - No tautological docs ("Gets the…", "Maps the…", "Represents a…") and no
   `{@inheritDoc}`.
 
