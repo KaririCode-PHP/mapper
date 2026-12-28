@@ -28,7 +28,43 @@ use KaririCode\Mapper\Exception\UnsupportedInputException;
  *
  * Example:
  *
- *     new Pipeline([new ValidationProcessor($validator), new ObjectMappingProcessor($mapper, new CreateCustomer())]);
+ * ```php
+ * use KaririCode\Contract\Inspection\PropertyAttributeHandler;
+ * use KaririCode\Contract\Inspection\PropertyChangeApplier;
+ * use KaririCode\Contract\Inspection\PropertyInspector;
+ * use KaririCode\Mapper\Core\AttributeMapper;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Integration\ObjectMappingProcessor;
+ *
+ * $inspector = new class implements PropertyInspector {
+ *     // the source below declares no #[Map], so there is nothing to report
+ *     public function inspect(object $object, string $attributeClass, PropertyAttributeHandler $handler): void {}
+ * };
+ *
+ * $applier = new class implements PropertyChangeApplier {
+ *     public function applyChanges(object $object, array $changes): object
+ *     {
+ *         $copy = clone $object;
+ *         foreach ($changes as $property => $value) {
+ *             $copy->$property = $value;
+ *         }
+ *
+ *         return $copy;
+ *     }
+ * };
+ *
+ * $command = new class {
+ *     public string $email = '';
+ * };
+ * $request = new class {
+ *     public string $email = 'ana@example.com';
+ * };
+ *
+ * $mapper = new AttributeMapper(new MapperEngine(), $inspector, $applier);
+ * $filled = new ObjectMappingProcessor($mapper, $command)->process($request);
+ *
+ * assert($filled->email === 'ana@example.com' && $command->email === '');
+ * ```
  *
  * References: kariricode/contract Processor; ADR-003; ADR-006.
  *

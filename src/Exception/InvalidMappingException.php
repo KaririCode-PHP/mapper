@@ -26,7 +26,19 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     throw InvalidMappingException::invalidFieldMap('fullName', 'unknown key "target"');
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Exception\InvalidMappingException;
+ *
+ * try {
+ *     new MapperEngine()->map([], ['fullName' => ['from' => 'name']]);   // the key is "source"
+ * } catch (InvalidMappingException $e) {
+ *     $target = $e->target;
+ * }
+ *
+ * assert(isset($target));
+ * assert($target === 'fullName');
+ * ```
  *
  * References: ADR-001; ADR-004; SPEC-001 §3.
  *

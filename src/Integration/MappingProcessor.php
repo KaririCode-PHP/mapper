@@ -27,7 +27,19 @@ use KaririCode\Mapper\Exception\UnsupportedInputException;
  *
  * Example:
  *
- *     new Pipeline([new DeserializationProcessor($serializer, 'json'), new MappingProcessor($engine, ['age' => ['rules' => ['cast_int']]])]);
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Integration\MappingProcessor;
+ *
+ * $step = new MappingProcessor(new MapperEngine(), [
+ *     'customerId' => 'customer.id',
+ *     'quantity' => ['rules' => ['cast_int']],
+ * ]);
+ *
+ * $fields = $step->process(['customer' => ['id' => 7], 'quantity' => '2']);
+ *
+ * assert($fields === ['customerId' => 7, 'quantity' => 2]);
+ * ```
  *
  * References: kariricode/contract Processor; ADR-006.
  *

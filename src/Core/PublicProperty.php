@@ -32,8 +32,17 @@ use ReflectionProperty;
  *
  * Example:
  *
- *     PublicProperty::values($request);           // ['name' => 'Walmir', ...], public properties only
- *     PublicProperty::read($address, 'city');     // [true, 'Crato']
+ * ```php
+ * use KaririCode\Mapper\Core\PublicProperty;
+ *
+ * $customer = new class {
+ *     public string $name = 'Ana';
+ *     private string $document = '000';
+ * };
+ *
+ * assert(PublicProperty::values($customer) === ['name' => 'Ana']);
+ * assert(PublicProperty::read($customer, 'document') === [false, null]);
+ * ```
  *
  * References: PHP RFC "Property hooks"; PHP RFC "Asymmetric Visibility v2"; ADR-003.
  *

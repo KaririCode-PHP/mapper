@@ -25,9 +25,18 @@ namespace KaririCode\Mapper\Core\Result;
  *
  * Example:
  *
- *     $result = $engine->map(['age' => '30'], ['age' => ['rules' => ['cast_int']]]);
- *     $result->get('age');             // 30
- *     $result->mappingsFor('age');     // one FieldMapping, type.cast_int
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $result = new MapperEngine()->map(
+ *     ['age' => '30'],
+ *     ['age' => ['rules' => ['cast_int']], 'city' => 'address.city'],
+ * );
+ *
+ * assert($result->get('age') === 30);
+ * assert(!$result->has('city'));   // the source could not fill it
+ * assert($result->transformationCount() === 1);
+ * ```
  *
  * References: ADR-002; SPEC-001 §6.
  *

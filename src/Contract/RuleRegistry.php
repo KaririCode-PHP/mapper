@@ -21,8 +21,14 @@ namespace KaririCode\Mapper\Contract;
  *
  * Example:
  *
- *     $registry->register('cents', new CentsRule());
- *     $rule = $registry->resolve('cents');
+ * ```php
+ * use KaririCode\Mapper\Core\InMemoryRuleRegistry;
+ *
+ * $registry = InMemoryRuleRegistry::withDefaults();   // the shipped RuleRegistry
+ *
+ * assert($registry->has('cast_int'));
+ * assert($registry->resolve('cast_int')->name() === 'type.cast_int');
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *

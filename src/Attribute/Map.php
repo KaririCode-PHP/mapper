@@ -35,11 +35,20 @@ use KaririCode\Mapper\Contract\MappingRule;
  *
  * Example:
  *
- *     #[Map(target: 'age', rules: ['cast_int'])]
- *     public string $age;
+ * ```php
+ * use KaririCode\Mapper\Attribute\Map;
+ * use KaririCode\Mapper\Core\MapDeclarations;
  *
+ * $customer = new class {
  *     #[Map(source: 'address.city', default: 'Crato')]
  *     public string $city;
+ * };
+ *
+ * $declared = MapDeclarations::of($customer)->declarations(incoming: true);
+ *
+ * assert($declared['city'][0]->source === 'address.city');
+ * assert($declared['city'][0]->incoming() && !$declared['city'][0]->outgoing());
+ * ```
  *
  * References: ADR-003; SPEC-001 §7.
  *

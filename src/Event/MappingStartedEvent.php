@@ -22,7 +22,21 @@ namespace KaririCode\Mapper\Event;
  *
  * Example:
  *
- *     $engine = new MapperEngine(observer: static fn(object $event) => $dispatcher->dispatch($event));
+ * ```php
+ * use KaririCode\Mapper\Core\MapperEngine;
+ * use KaririCode\Mapper\Event\MappingStartedEvent;
+ *
+ * $announced = [];
+ * $engine = new MapperEngine(observer: static function (object $event) use (&$announced): void {
+ *     if ($event instanceof MappingStartedEvent) {
+ *         $announced = $event->fields;
+ *     }
+ * });
+ *
+ * $engine->map(['email' => 'ana@example.com'], ['contact' => 'email']);
+ *
+ * assert($announced === ['contact']);
+ * ```
  *
  * References: ADR-006; ARFA 1.3 P5.
  *

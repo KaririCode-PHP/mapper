@@ -31,8 +31,17 @@ use ReflectionUnionType;
  *
  * Example:
  *
- *     PropertyType::fits(new ReflectionProperty(Customer::class, 'age'), 41);   // true
- *     PropertyType::fits(new ReflectionProperty(Customer::class, 'age'), '41'); // false
+ * ```php
+ * use KaririCode\Mapper\Core\PropertyType;
+ *
+ * $customer = new class {
+ *     public int $age = 0;
+ * };
+ * $age = new ReflectionProperty($customer, 'age');
+ *
+ * assert(PropertyType::fits($age, 41));
+ * assert(!PropertyType::fits($age, '41'));
+ * ```
  *
  * References: PHP RFC "Scalar Type Hints v5" (strict mode); PHP RFC "Property hooks"; ADR-003.
  *

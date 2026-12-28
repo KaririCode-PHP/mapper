@@ -25,9 +25,13 @@ namespace KaririCode\Mapper\Core;
  *
  * Example:
  *
- *     NumericValue::of(' 12 ');     // 12
- *     NumericValue::integer('1e3'); // 1000
- *     NumericValue::integer(1.5);   // null
+ * ```php
+ * use KaririCode\Mapper\Core\NumericValue;
+ *
+ * assert(NumericValue::of(' 12 ') === 12);
+ * assert(NumericValue::integer('1e3') === 1000);
+ * assert(NumericValue::integer(1.5) === null);
+ * ```
  *
  * References: PHP manual, is_numeric() and FILTER_VALIDATE_INT; SPEC-002.
  *

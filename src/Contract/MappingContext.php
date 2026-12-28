@@ -28,8 +28,30 @@ namespace KaririCode\Mapper\Contract;
  *
  * Example:
  *
- *     $separator = $context->stringParameter('separator', ' ');
- *     $last = $context->sourceValue('lastName');
+ * ```php
+ * use KaririCode\Mapper\Contract\MappingContext;
+ * use KaririCode\Mapper\Contract\MappingRule;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $currency = new class implements MappingRule {
+ *     public function map(mixed $value, MappingContext $context): mixed
+ *     {
+ *         return $context->sourceValue('order.currency') . ' ' . $value;
+ *     }
+ *
+ *     public function name(): string
+ *     {
+ *         return 'custom.currency';
+ *     }
+ * };
+ *
+ * $result = new MapperEngine()->map(
+ *     ['total' => '19.90', 'order' => ['currency' => 'BRL']],
+ *     ['total' => ['rules' => [$currency]]],
+ * );
+ *
+ * assert($result->get('total') === 'BRL 19.90');
+ * ```
  *
  * References: ADR-001; SPEC-001 §4.
  *

@@ -26,9 +26,15 @@ namespace KaririCode\Mapper\Core;
  *
  * Example:
  *
- *     SourcePath::find(['customer' => $customer], 'customer.address.city'); // [true, 'Crato']
- *     SourcePath::find(['name' => null], 'name');                           // [true, null]
- *     SourcePath::find([], 'name');                                         // [false, null]
+ * ```php
+ * use KaririCode\Mapper\Core\SourcePath;
+ *
+ * $order = ['customer' => ['address' => ['city' => 'Crato']], 'coupon' => null];
+ *
+ * assert(SourcePath::find($order, 'customer.address.city') === [true, 'Crato']);
+ * assert(SourcePath::find($order, 'coupon') === [true, null]);
+ * assert(SourcePath::find($order, 'discount') === [false, null]);
+ * ```
  *
  * References: SPEC-001 §4.
  *

@@ -25,7 +25,16 @@ namespace KaririCode\Mapper\Configuration;
  *
  * Example:
  *
- *     new MapperEngine(configuration: new MapperConfiguration(allowNullOverwrite: true));
+ * ```php
+ * use KaririCode\Mapper\Configuration\MapperConfiguration;
+ * use KaririCode\Mapper\Core\MapperEngine;
+ *
+ * $engine = new MapperEngine(configuration: new MapperConfiguration(allowNullOverwrite: true));
+ *
+ * $result = $engine->map(['coupon' => null], ['coupon' => 'coupon']);
+ *
+ * assert($result->mapped === ['coupon' => null]);   // by default the field is left out
+ * ```
  *
  * References: ADR-002; SPEC-001 §8.
  *
