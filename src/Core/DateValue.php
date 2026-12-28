@@ -9,6 +9,7 @@ use DateTimeZone;
 use Exception;
 use KaririCode\Mapper\Contract\MappingContext;
 use KaririCode\Mapper\Exception\InvalidRuleException;
+use ValueError;
 
 // ── Core: DateValue ──────────────────────────────────────────────────
 // Parses dates strictly, and reads the time zone of a rule.
@@ -17,8 +18,8 @@ use KaririCode\Mapper\Exception\InvalidRuleException;
 /**
  * Reads a date written in a DateTime format, strictly: fields the format
  * does not name are zero instead of the current time, a date PHP would
- * otherwise move (31/02, hour 25) or one followed by other characters
- * is not a date, and the date is read in the given time zone unless it
+ * otherwise move (31/02, hour 25), one followed by other characters or
+ * text with a NUL byte is not a date, and the date is read in the given time zone unless it
  * names its own. It also reads the 'timezone' parameter (UTC unless set)
  * as a DateTimeZone.
  *
@@ -49,6 +50,11 @@ final class DateValue
 {
     public static function parse(string $value, string $format, DateTimeZone $zone): ?DateTimeImmutable
     {
+        // PHP throws ValueError for a NUL byte instead of reporting a parse error.
+        if (str_contains($value, "\0")) {
+            return null;
+        }
+
         $date = DateTimeImmutable::createFromFormat(format: '!' . $format, datetime: $value, timezone: $zone);
 
         return $date !== false && DateTimeImmutable::getLastErrors() === false ? $date : null;
@@ -60,7 +66,7 @@ final class DateValue
 
         try {
             return new DateTimeZone($timezone);
-        } catch (Exception) {
+        } catch (Exception|ValueError) {
             throw InvalidRuleException::timezoneInvalid($context->targetField);
         }
     }

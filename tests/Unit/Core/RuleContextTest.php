@@ -18,6 +18,7 @@ use KaririCode\Mapper\Exception\MapperCode;
 use KaririCode\Mapper\Tests\Support\Address;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -227,5 +228,25 @@ final class RuleContextTest extends TestCase
         self::assertNull(Text::of(NAN));
         self::assertNull(Text::of(true));
         self::assertNull(Text::of(null));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function textWithANulByteIsNotADate(): void
+    {
+        $utc = new DateTimeZone('UTC');
+
+        self::assertNull(DateValue::parse(value: "\0", format: 'd/m/Y', zone: $utc));
+        self::assertNull(DateValue::parse(value: "28/11/2026\0", format: 'd/m/Y', zone: $utc));
+        self::assertNull(DateValue::parse(value: "28/11/2026\0", format: 'd/m/Y+', zone: $utc));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aTimeZoneWithANulByteIsRefused(): void
+    {
+        $this->expectExceptionObject(InvalidRuleException::timezoneInvalid('d'));
+
+        DateValue::zone(new RuleContext(targetField: 'd', parameters: ['timezone' => "UTC\0"]));
     }
 }

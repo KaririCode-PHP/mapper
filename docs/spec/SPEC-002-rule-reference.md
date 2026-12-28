@@ -78,8 +78,8 @@ first of `fallback_fields` that exists and is not null, or null.
 `timezone` first when that parameter is set, becomes its text in
 `format` (`auto`, `string`) or a `DateTimeImmutable` (`object`). A
 string (`auto`, `object`) is parsed with `'!' . format` in `timezone`
-when it names no offset; any parser warning or error leaves it
-unchanged; with `string` it is unchanged. An int is the Unix timestamp
+when it names no offset; a NUL byte and any parser warning or error leave
+it unchanged; with `string` it is unchanged. An int is the Unix timestamp
 of an instant in `timezone`: a `DateTimeImmutable` (`auto`, `object`) or
 its text (`string`). Other values are unchanged.
 
