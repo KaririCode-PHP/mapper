@@ -1,7 +1,7 @@
 # Contributing to KaririCode Mapper
 
 Part of the KaririCode Framework. Contributions follow **ARFA 1.3 (Level 1)**
-and the **KaririCode Specification V4.3.3**. A pull request is mergeable only
+and the **KaririCode Specification V4.11.0**. A pull request is mergeable only
 when `composer check` passes.
 
 ## Requirements
@@ -65,7 +65,7 @@ in the QD-V433 record.
 8. Every exception carries a code from block 3700–3799 and implements
    `Exception\MapperException` (ADR-004); `src` throws no SPL exception,
    and messages never quote values.
-9. Calls with three or more arguments name them (Spec V4.3.3 §30).
+9. Calls with three or more arguments name them (Spec V4.11.0 §30).
 10. A new built-in rule gets a class in `Core/Rule/`, an alias in
     `InMemoryRuleRegistry::withDefaults()`, a row in SPEC-002 and tests of
     what it converts, what it leaves unchanged and each parameter.
@@ -73,7 +73,7 @@ in the QD-V433 record.
 ### Documentation
 
 - Every type has a docblock with its role, preconditions, thread safety,
-  side effects, an example and references (Spec V4.3.3 §17).
+  side effects, an example and references (Spec V4.11.0 §17).
 - No tautological docs ("Gets the…", "Maps the…", "Represents a…") and no
   `{@inheritDoc}`.
 
