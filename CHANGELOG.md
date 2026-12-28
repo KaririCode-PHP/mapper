@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Dependencies
+
+- Accept published Exception 3.x alongside the existing 2.x range.
+
 ### Changed
 
 - Adopt admitted DevKit 1.14.0 and the first-party E-099 cognitive complexity rule, verifying signed release provenance in CI.

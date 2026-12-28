@@ -72,6 +72,7 @@ value a rule cannot convert is returned unchanged, never cast or cut.
 ## Requirements
 
 PHP 8.4 or later, with the mbstring extension.
+The candidate supports KaririCode Exception 2.x and 3.x.
 
 ## Installation
 
