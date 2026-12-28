@@ -120,8 +120,7 @@ target instance stays with the application.
 ## Requirements
 
 PHP 8.4 or later, with the mbstring extension.
-Composer installs kariricode/contract and kariricode/exception (2.0.3 or
-later, or 3.x).
+Composer installs kariricode/contract ^2.12 and kariricode/exception ^3.0.
 
 ## Installation
 
@@ -438,7 +437,7 @@ composer sbom        # CycloneDX 1.5 to sbom.cdx.json
 |---|---|
 | Tests | unit, integration and conformance suites |
 | Static analysis | PHPStan level max (strict and PHPUnit rules), Psalm error level 1 |
-| Mutation testing | MSI recorded in [QD-V480](docs/quality/QD-V480-COMPLIANCE.md) |
+| Mutation testing | MSI recorded in [QD-V4110](docs/quality/QD-V4110-COMPLIANCE.md) |
 | Instruction counts | the mapping lane within 1% of its baseline (§13.4) |
 | Complexity | cyclomatic ≤ 10, nesting ≤ 3, parameters ≤ 4, cognitive ≤ 15 |
 

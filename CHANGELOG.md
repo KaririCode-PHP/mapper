@@ -22,9 +22,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends. The
-  exceptions of this package keep their classes, families, codes and messages. Only code that builds
-  one of the seven concrete exceptions of `kariricode/exception` itself has to change: see its
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends.
+  Exception 3.0 changes no class, family, code or message of the exceptions of this package. Only code that
+  uses `InvalidCodeBlockException`, `InvalidErrorCodeTableException` or `InvalidFailureException` of
+  `kariricode/exception` may have to change: 3.0 replaces the last two by six classes, and every one is
+  built by a named constructor. See its
   [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
 - The tests that check a refusal form the group `fail-closed`, which
   `composer security` now runs.
