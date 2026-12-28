@@ -23,7 +23,7 @@ use ReflectionProperty;
  * declarations and same-name convention, maps the fields with the engine
  * and writes the mapped values into a copy of the target through a
  * PropertyChangeApplier, so readonly targets work and the target passed
- * in stays as it was (kariricode/property-inspector 3 implements both
+ * in stays as it was (kariricode/property-inspector implements both
  * ports). Private state is read only where a source declaration opts it
  * in, and written only where a target declaration does.
  *

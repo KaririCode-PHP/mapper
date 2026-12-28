@@ -9,6 +9,8 @@ namespace KaririCode\Mapper\Configuration;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
+ * Sets whether a mapping keeps a record of its changes, and whether a null
+ * of the source may replace a value the target has.
  * trackMappings turns the record of mappings on (the default) or off;
  * without it the result still holds the source and the mapped fields,
  * only the list of FieldMapping entries stays empty, which saves memory
