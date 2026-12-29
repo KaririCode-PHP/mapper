@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Documentation
+
+- SPEC-001 calls ARFA level 1 by its name in the standard, Core.
+
 ## [4.3.0] - 2026-12-28
 
 ### Security
