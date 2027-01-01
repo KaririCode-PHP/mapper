@@ -92,6 +92,7 @@ final class PathsTest extends TestCase
      * @param class-string $class
      */
     #[Test]
+    #[Group('fail-closed')]
     #[DataProvider('settable')]
     public function onlyPropertiesClientCodeCouldAssignAreSettable(string $class, string $property, bool $settable): void
     {

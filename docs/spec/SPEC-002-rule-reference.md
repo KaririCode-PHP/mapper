@@ -21,9 +21,9 @@ as it is (`===`). A missing source field reaches the rules as null.
 **`cast_int`** (ADR-005). An int stays; a finite float without fraction
 inside the int range, and a numeric string (`is_numeric()`, so
 surrounding whitespace and exponents) whose number is such a whole
-number, become that int (`"3e1"` is 30, `"2.0"` is 2). Fractions,
-strings and floats past the int range, text with digits that a float
-drops (`"9007199254740993.0"`), booleans, null and other values are
+number, become that int (`"3e1"` is 30, `"2.0"` is 2), with every digit
+of the text, past 2^53 too (`"9007199254740993.0"`). Fractions, strings
+and floats past the int range, booleans, null and other values are
 unchanged.
 
 **`cast_float`**. A finite float, an int of magnitude up to 2^53, and a
