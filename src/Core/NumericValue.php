@@ -14,9 +14,9 @@ namespace KaririCode\Mapper\Core;
  * whitespace and exponents are allowed) read as an int when it is one
  * and as a float otherwise. integer() keeps only whole numbers inside the
  * int range, so 1.0 and "1e3" become 1 and 1000 while 1.5, "1.5" and a
- * float past PHP_INT_MAX are not integers, nor is text with digits that
- * a float drops, such as "9007199254740993.0". Nothing else converts: no
- * booleans, no null, no INF or NAN.
+ * float past PHP_INT_MAX are not integers. It reads text by its digits, so
+ * "9007199254740993.0" keeps the last one, which a float drops. Nothing
+ * else converts: no booleans, no null, no INF or NAN.
  *
  * Preconditions: none.
  *
@@ -31,6 +31,7 @@ namespace KaririCode\Mapper\Core;
  *
  * assert(NumericValue::of(' 12 ') === 12);
  * assert(NumericValue::integer('1e3') === 1000);
+ * assert(NumericValue::integer('9007199254740993.0') === 9007199254740993);
  * assert(NumericValue::integer(1.5) === null);
  * ```
  *
@@ -40,6 +41,8 @@ namespace KaririCode\Mapper\Core;
  */
 final class NumericValue
 {
+    private const string WHITESPACE = " \t\n\v\f\r";
+
     public static function of(mixed $value): int|float|null
     {
         if (is_string($value) && is_numeric($value)) {
@@ -57,18 +60,40 @@ final class NumericValue
     {
         $number = self::of($value);
 
+        if (is_string($value) && is_float($number)) {
+            return self::integerIn($value);
+        }
+
         if (is_float($number) && fmod($number, 1.0) === 0.0 && $number >= -9.2233720368547758E18 && $number < 9.2233720368547758E18) {
-            return is_string($value) && !self::holdsEveryDigit((int) $number, $value) ? null : (int) $number;
+            return (int) $number;
         }
 
         return is_int($number) ? $number : null;
     }
 
-    /** Compares the digits without the zeros around them, which only place the decimal point. */
-    private static function holdsEveryDigit(int $integer, string $text): bool
+    /**
+     * The integer that text with a point, an exponent or a leading zero names,
+     * or null when it names none. It reads the digits, because a float rounds
+     * past 2^53.
+     */
+    private static function integerIn(string $text): ?int
     {
-        $mantissa = explode('e', strtolower($text))[0];
+        $scientific = explode('e', strtolower(trim($text, self::WHITESPACE)));
+        $decimal = explode('.', ltrim($scientific[0], '+-'));
+        $digits = ltrim(implode('', $decimal), '0');
 
-        return trim((string) $integer, '-0') === trim(str_replace(search: '.', replace: '', subject: $mantissa), " \t\n\r\v\f+-0");
+        if ($digits === '') {
+            return 0;
+        }
+
+        $significant = rtrim($digits, '0');
+        $zeros = (int) ($scientific[1] ?? '0') - strlen($decimal[1] ?? '') + strlen($digits) - strlen($significant);
+        $sign = str_starts_with($scientific[0], '-') ? '-' : '';
+
+        // More than 18 zeros after a digit never fit in an int, and the exponent is
+        // the caller's: without the bound it says how much memory to ask for.
+        return $zeros < 0 || $zeros > 18
+            ? null
+            : filter_var(value: $sign . $significant . str_repeat('0', $zeros), filter: FILTER_VALIDATE_INT, options: FILTER_NULL_ON_FAILURE);
     }
 }

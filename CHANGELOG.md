@@ -6,6 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `cast_int` and `NumericValue::integer()` read a whole number in text by its digits,
+  so `'9007199254740993.0'` and `'09007199254740993'` become the int they
+  name. Before, such text was no integer past 2^53.
+
+### Security
+
+- The test that only properties client code could assign are settable, evidence for
+  the control against mass assignment, now runs in `composer security`.
+
 ### Documentation
 
 - SPEC-001 calls ARFA level 1 by its name in the standard, Core.

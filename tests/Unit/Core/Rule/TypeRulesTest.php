@@ -52,6 +52,13 @@ final class TypeRulesTest extends RuleTestCase
         yield 'a fractional string is not cut' => ['1.9', '1.9'];
         yield 'a float past the range' => [9.2233720368547758E18, 9.2233720368547758E18];
         yield 'a string past the range' => ['9223372036854775808', '9223372036854775808'];
+        yield 'every digit past 2^53, with a point' => ['9007199254740993.0', 9007199254740993];
+        yield 'every digit past 2^53, with leading zeros' => [' -009007199254740993', -9007199254740993];
+        yield 'every digit past 2^53, with an exponent' => ['9.007199254740993E+15', 9007199254740993];
+        yield 'the largest int with a point' => ['9223372036854775807.0', PHP_INT_MAX];
+        yield 'the smallest int with a point' => ['-9223372036854775808.0', PHP_INT_MIN];
+        yield 'zero with a point and an exponent' => ['-0.0e5', 0];
+        yield 'zeros that no int has room for' => ['1e19', '1e19'];
         yield 'not a number' => ['thirty', 'thirty'];
         yield 'a boolean' => [true, true];
         yield 'null' => [null, null];
@@ -68,9 +75,9 @@ final class TypeRulesTest extends RuleTestCase
 
     #[Test]
     #[Group('fail-closed')]
-    public function textWithDigitsAFloatDropsIsLeftAsItIs(): void
+    public function textThatOnlyAFloatReadsAsWholeIsLeftAsItIs(): void
     {
-        foreach (['9007199254740993.0', '09007199254740993', '-9007199254740991.4', '1e-400'] as $text) {
+        foreach (['-9007199254740991.4', '9007199254740993.5', '1e-400', '9223372036854775808.0', '-9223372036854775809.0'] as $text) {
             self::assertMaps($text, new CastIntRule(), $text);
         }
     }
